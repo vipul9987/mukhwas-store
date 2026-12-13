@@ -16,7 +16,7 @@
     {
       "id": "seeds",
       "name": "Roasted Seeds",
-      "color": "#E9EDDF",
+      "color": "#D0E2D0",
       "introduction": "Discover roasted seed blends for the end of a meal.",
       "description": "Compare toasted seed blends and fennel in the available pack sizes."
     },
@@ -111,7 +111,7 @@
       "id": "tasting",
       "name": "The Tasting Trio",
       "category": "combos",
-      "color": "#FFF8EF",
+      "color": "#FCE9E5",
       "variants": [
         {
           "id": "trio-3",

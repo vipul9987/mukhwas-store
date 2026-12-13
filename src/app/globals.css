@@ -79,6 +79,8 @@ p { margin: 0; }
 .pack-art i { position: absolute; inset: 35% 28% 34%; background: var(--red); border-radius: 50%; }
 .category-card:hover .pack-art, .product:hover .pack-art { transform: rotate(-4deg) scale(1.05); }
 .product { display: flex; flex-direction: column; min-width: 0; background: var(--light); }
+.product, .collections article { outline: 1px solid var(--line); outline-offset: -1px; }
+.product .media { outline: 1px solid var(--line); outline-offset: -1px; }
 .product-body { display: flex; flex: 1; flex-direction: column; align-items: stretch; padding: 12px; gap: 8px; }
 .product h3 { font-size: 15px; letter-spacing: -.02em; line-height: 1.25; }
 .prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; }
