@@ -45,3 +45,15 @@ for (const { title, slug } of [
     await expect(page.locator(".product-description").getByRole("button", { name: /Add to bag/ })).toHaveCount(0);
   });
 }
+
+test("homepage displays the Mumbaiya banner with the existing heading", async ({ page }) => {
+  for (const width of [375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const banner = page.locator(".hero-image img");
+    await expect(banner).toHaveAttribute("src", "/banners/mumbaiya-home-hero.webp");
+    await expect.poll(() => banner.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(2172);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Shop mukhwas" })).toBeVisible();
+  }
+});
