@@ -9,28 +9,28 @@
     {
       "id": "heritage",
       "name": "Heritage Blends",
-      "color": "#dbc6a8",
+      "color": "#FFF8EF",
       "introduction": "Explore blends inspired by familiar after-meal flavours.",
       "description": "Browse the heritage collection by pack size and availability."
     },
     {
       "id": "seeds",
       "name": "Roasted Seeds",
-      "color": "#cbd6b9",
+      "color": "#E9EDDF",
       "introduction": "Discover roasted seed blends for the end of a meal.",
       "description": "Compare toasted seed blends and fennel in the available pack sizes."
     },
     {
       "id": "sweet",
       "name": "Sweet & Tangy",
-      "color": "#e3c2b5",
+      "color": "#FCE9E5",
       "introduction": "Explore the brighter side of the range with tangy bites.",
       "description": "Browse sweet and tangy options to share or add to a tasting set."
     },
     {
       "id": "combos",
       "name": "Combos & Gifts",
-      "color": "#d9c6d4",
+      "color": "#F8EDE4",
       "introduction": "Browse assortments for tasting, sharing and gifting.",
       "description": "Compare the available sets by pack size and price."
     }
@@ -40,7 +40,7 @@
       "id": "fennel",
       "name": "Roasted Fennel",
       "category": "seeds",
-      "color": "#cbd6b9",
+      "color": "#E9EDDF",
       "variants": [
         {
           "id": "fennel-100",
@@ -63,7 +63,7 @@
       "id": "rose",
       "name": "Rose & Fennel",
       "category": "heritage",
-      "color": "#e3c2b5",
+      "color": "#FCE9E5",
       "variants": [
         {
           "id": "rose-100",
@@ -79,7 +79,7 @@
       "id": "seed",
       "name": "Toasted Seed Blend",
       "category": "seeds",
-      "color": "#ddd2ad",
+      "color": "#EDF2D9",
       "variants": [
         {
           "id": "seed-100",
@@ -95,7 +95,7 @@
       "id": "tamarind",
       "name": "Tangy Tamarind Bites",
       "category": "sweet",
-      "color": "#d9c6d4",
+      "color": "#F8EDE4",
       "variants": [
         {
           "id": "tam-100",
@@ -111,7 +111,7 @@
       "id": "tasting",
       "name": "The Tasting Trio",
       "category": "combos",
-      "color": "#dbc6a8",
+      "color": "#FFF8EF",
       "variants": [
         {
           "id": "trio-3",
@@ -127,7 +127,7 @@
       "id": "sharing",
       "name": "The Sharing Box",
       "category": "combos",
-      "color": "#cbd6b9",
+      "color": "#E9EDDF",
       "variants": [
         {
           "id": "sharing-4",

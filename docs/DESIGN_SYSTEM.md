@@ -50,3 +50,7 @@ Theme buttons use square corners and a 48 px height on mobile, 52 px from 741 px
 - Use 1:1 product media with art direction that keeps pack labels readable. Use supplied 4:1 and 5:7 campaign artwork where the crop works, or commission dedicated crops from the supplied originals.
 - Use short opacity and color transitions for interactive states and a brief slide transition for the cart drawer. Provide visible keyboard focus, support Escape, restore focus on dismissal, and respect reduced-motion preferences. If a hero rotates automatically, provide pause controls.
 - Keep sale amount, labelled MRP and percentage legible as text. Use a high-contrast foreground wherever the reference accent lacks contrast, and pair stock or validation colors with text.
+
+## Parv colour palette
+
+The storefront uses Parv Red `#E8172B` for primary shopping actions and the bag count, and Leaf Green `#08783E` for secondary accents, navigation and service sections. Lime Green `#A4CF24` is reserved for small highlights. Warm Cream `#FFF8EF` is the main surface, Soft Peach `#FCE9E5` is used for promotional and footer surfaces, and Charcoal `#29251F` is the body text colour. Primary red buttons use white text for contrast. The original transparent Parv logo appears within the existing wordmark links.

@@ -17,7 +17,7 @@ function PromotionalBanner({ campaign }: { campaign: StoreContent["campaign"] })
     <div className="campaign-copy"><h2 id="campaign-title">{campaign.title}</h2><p>{campaign.copy}</p>
       <a className="btn" href="#combos">Explore gift sets <span aria-hidden="true">↗</span></a>
     </div>
-    <Media src={campaign.image} alt="Mukhwas gifting collection" color="#d9c6d4" />
+    <Media src={campaign.image} alt="Mukhwas gifting collection" color="var(--peach)" />
   </section>;
 }
 
@@ -80,7 +80,7 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
       {(social.images.length > 0 || social.href || preview) && <section className="section wrap"><h2>Find us on Instagram</h2>
         <div className="social-grid">{social.images.length
           ? social.images.map(image => <Media key={image.src} src={image.src} alt={image.alt} />)
-          : ["#dbc6a8", "#cbd6b9", "#e3c2b5", "#d9c6d4"].map(color => <Media key={color} alt="" color={color} />)}</div>
+          : ["var(--cream)", "var(--green-tint)", "var(--peach)", "var(--light)"].map(color => <Media key={color} alt="" color={color} />)}</div>
         {social.href && <a className="text-link" href={social.href}>Visit Instagram ↗</a>}
       </section>}
     </main>

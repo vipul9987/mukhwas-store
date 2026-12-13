@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export function Media({ src, alt, color = "#d9e0d2", kind = "product" }: {
+export function Media({ src, alt, color = "var(--green-tint)", kind = "product" }: {
   src?: string; alt: string; color?: string; kind?: "product" | "category";
 }) {
   return <div className={`media media--${kind}`} style={{ backgroundColor: color }}>
