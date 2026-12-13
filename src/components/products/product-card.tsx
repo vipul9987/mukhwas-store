@@ -34,21 +34,21 @@ export function AddToCartButton({ variant, quantity = 1 }: { variant: Variant; q
 export function ProductCard({ product }: { product: Product }) {
   const [selected, select] = useState(product.variants.find(v => v.available)?.id ?? product.variants[0]?.id);
   const variant = product.variants.find(v => v.id === selected);
-  if (!variant) return null;
+
   return <article className="product" id={`product-${product.id}`}>
     <Link href={productPath(product)} tabIndex={-1} aria-hidden="true"><Media src={product.photos?.[0]?.src ?? product.image} alt={product.photos?.[0]?.alt ?? product.name} color={product.color} /></Link>
     <div className="product-body">
       <h3><Link href={productPath(product)}>{product.name}</Link></h3>
-      <PriceDisplay {...variant} />
+      {variant && <PriceDisplay {...variant} />}
       {product.rating && <RatingDisplay {...product.rating} />}
-      <div className="variant">
+      {variant && <div className="variant">
         {product.variants.length > 1
           ? <select aria-label={`Pack size for ${product.name}`} value={variant.id} onChange={e => select(e.target.value)}>
             {product.variants.map(v => <option key={v.id} value={v.id}>{v.label}{v.available ? "" : " · Sold out"}</option>)}
           </select>
           : <span>{variant.label}</span>}
-      </div>
-      <AddToCartButton variant={variant} />
+      </div>}
+      {variant ? <AddToCartButton variant={variant} /> : <Link className="btn mt-auto" href={productPath(product)}>View product</Link>}
     </div>
   </article>;
 }

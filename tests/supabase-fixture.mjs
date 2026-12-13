@@ -4,11 +4,12 @@ import { readFileSync } from "node:fs";
 const content = JSON.parse(readFileSync(new URL("../src/services/preview-content.json", import.meta.url)));
 content.footer.email = "test@example.invalid";
 content.pages = { "shipping-policy": { sections: [{ heading: "Delivery", text: "Shipping policy test fixture." }] } };
-content.products[0].ingredients = ["Fennel"];
+const fennel = content.products.find(product => product.id === "fennel");
+fennel.ingredients = ["Fennel"];
 for (let i = 0; i < 7; i++) {
   content.products.push({
-    ...content.products[0], id: `fixture-${i}`, category: "heritage", name: `Test product ${i}`,
-    variants: [{ ...content.products[0].variants[0], id: `test-variant-${i}` }]
+    ...fennel, id: `fixture-${i}`, category: "heritage", name: `Test product ${i}`,
+    variants: [{ ...fennel.variants[0], id: `test-variant-${i}` }]
   });
 }
 const article = {

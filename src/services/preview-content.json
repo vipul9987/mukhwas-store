@@ -37,6 +37,43 @@
   ],
   "products": [
     {
+      "id": "shahi-gulab-mukhwas",
+      "name": "Shahi Gulab Mukhwas",
+      "category": "heritage",
+      "color": "#FCE9E5",
+      "photos": [
+        {
+          "src": "/products/shahi-gulab-mukhwas/bottle-front.webp",
+          "alt": "Parv Shahi Gulab Mukhwas bottle, front label"
+        },
+        {
+          "src": "/products/shahi-gulab-mukhwas/bottle-and-rose.webp",
+          "alt": "Shahi Gulab Mukhwas bottle with a brass bowl and red rose"
+        },
+        {
+          "src": "/products/shahi-gulab-mukhwas/bottle-and-bowls.webp",
+          "alt": "Shahi Gulab Mukhwas bottle surrounded by bowls and rose petals"
+        },
+        {
+          "src": "/products/shahi-gulab-mukhwas/kitchen-serving.webp",
+          "alt": "Shahi Gulab Mukhwas bottle and serving bowl on a kitchen table"
+        },
+        {
+          "src": "/products/shahi-gulab-mukhwas/bottle-white-background.webp",
+          "alt": "Shahi Gulab Mukhwas bottle on a white background"
+        },
+        {
+          "src": "/products/shahi-gulab-mukhwas/bottle-and-glass-bowl.webp",
+          "alt": "Shahi Gulab Mukhwas bottle beside a glass serving bowl"
+        },
+        {
+          "src": "/products/shahi-gulab-mukhwas/mukhwas-close-up.webp",
+          "alt": "Close-up of Shahi Gulab Mukhwas in a glass bowl"
+        }
+      ],
+      "variants": []
+    },
+    {
       "id": "fennel",
       "name": "Roasted Fennel",
       "category": "seeds",

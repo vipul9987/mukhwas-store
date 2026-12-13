@@ -18,8 +18,16 @@ export function catalogListing(products: Product[], query: Query, path: string) 
   const filtered = products.filter(product => (!category || product.category === category) &&
     (!inStock || product.variants.some(variant => variant.available)));
   if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
-  if (sort === "price-asc") filtered.sort((a, b) => price(a) - price(b));
-  if (sort === "price-desc") filtered.sort((a, b) => price(b) - price(a));
+  if (sort === "price-asc" || sort === "price-desc") {
+    filtered.sort((a, b) => {
+      const aPrice = price(a);
+      const bPrice = price(b);
+      if (aPrice === bPrice) return 0;
+      if (!Number.isFinite(aPrice)) return 1;
+      if (!Number.isFinite(bPrice)) return -1;
+      return sort === "price-asc" ? aPrice - bPrice : bPrice - aPrice;
+    });
+  }
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   if (!Number.isSafeInteger(page) || page > pages) notFound();
