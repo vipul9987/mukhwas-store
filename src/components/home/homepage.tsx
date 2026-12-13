@@ -17,7 +17,7 @@ function PromotionalBanner({ campaign }: { campaign: StoreContent["campaign"] })
     <div className="campaign-copy"><h2 id="campaign-title">{campaign.title}</h2><p>{campaign.copy}</p>
       <a className="btn" href="#combos">Explore gift sets <span aria-hidden="true">↗</span></a>
     </div>
-    <Media src={campaign.image} alt="Mukhwas gifting collection" color="var(--peach)" />
+    <Media src={campaign.image} alt="Mukhwas gifting collection" color="var(--green-tint)" />
   </section>;
 }
 

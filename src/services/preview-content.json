@@ -9,7 +9,7 @@
     {
       "id": "heritage",
       "name": "Heritage Blends",
-      "color": "#FFF8EF",
+      "color": "#F2E2CB",
       "introduction": "Explore blends inspired by familiar after-meal flavours.",
       "description": "Browse the heritage collection by pack size and availability."
     },
@@ -30,7 +30,7 @@
     {
       "id": "combos",
       "name": "Combos & Gifts",
-      "color": "#F8EDE4",
+      "color": "#F2DDD0",
       "introduction": "Browse assortments for tasting, sharing and gifting.",
       "description": "Compare the available sets by pack size and price."
     }
