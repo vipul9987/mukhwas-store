@@ -24,19 +24,24 @@ for (const width of [375, 768, 1440]) {
   });
 }
 
-test("Shahi Gulab has one listing and seven product images", async ({ page, request }) => {
-  await page.goto("/shop/");
-  await expect(page.getByRole("heading", { name: "Shahi Gulab Mukhwas", exact: true })).toHaveCount(1);
-  await page.getByRole("link", { name: "Shahi Gulab Mukhwas", exact: true }).click();
-  await expect(page).toHaveURL(/\/products\/shahi-gulab-mukhwas\/$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Shahi Gulab Mukhwas" })).toBeVisible();
-  const gallery = page.locator(".product-gallery img");
-  await expect(gallery).toHaveCount(7);
-  for (const image of await gallery.all()) {
-    await expect(image).toHaveAttribute("alt", /Shahi Gulab Mukhwas/);
-    const src = await image.getAttribute("src");
-    const response = await request.get(src!);
-    expect(response.ok()).toBe(true);
-  }
-  await expect(page.locator(".product-description").getByRole("button", { name: /Add to bag/ })).toHaveCount(0);
-});
+for (const { title, slug } of [
+  { title: "Shahi Gulab Mukhwas", slug: "shahi-gulab-mukhwas" },
+  { title: "Mumbaiya Mukhwas", slug: "mumbaiya-mukhwas" }
+]) {
+  test(`${title} has one listing and seven product images`, async ({ page, request }) => {
+    await page.goto("/shop/");
+    await expect(page.getByRole("heading", { name: title, exact: true })).toHaveCount(1);
+    await page.getByRole("link", { name: title, exact: true }).click();
+    await expect(page).toHaveURL(`/products/${slug}/`);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    const gallery = page.locator(".product-gallery img");
+    await expect(gallery).toHaveCount(7);
+    for (const image of await gallery.all()) {
+      await expect(image).toHaveAttribute("alt", new RegExp(title));
+      const src = await image.getAttribute("src");
+      const response = await request.get(src!);
+      expect(response.ok()).toBe(true);
+    }
+    await expect(page.locator(".product-description").getByRole("button", { name: /Add to bag/ })).toHaveCount(0);
+  });
+}

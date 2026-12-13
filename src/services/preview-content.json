@@ -74,6 +74,43 @@
       "variants": []
     },
     {
+      "id": "mumbaiya-mukhwas",
+      "name": "Mumbaiya Mukhwas",
+      "category": "heritage",
+      "color": "#D0E2D0",
+      "photos": [
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-front.webp",
+          "alt": "Parv Mumbaiya Mukhwas bottle on a stone stand, front label"
+        },
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-green-backdrop.webp",
+          "alt": "Mumbaiya Mukhwas bottle against a green backdrop with a brass bowl"
+        },
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-and-bowls.webp",
+          "alt": "Mumbaiya Mukhwas bottle surrounded by bowls on a stone slab"
+        },
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-with-flowers.webp",
+          "alt": "Mumbaiya Mukhwas bottle with white flowers and a gold serving bowl"
+        },
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-and-glass-bowl.webp",
+          "alt": "Mumbaiya Mukhwas bottle beside a glass serving bowl"
+        },
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-and-wooden-bowl.webp",
+          "alt": "Mumbaiya Mukhwas bottle on a marble stand beside a wooden bowl"
+        },
+        {
+          "src": "/products/mumbaiya-mukhwas/bottle-and-serving-spoon.webp",
+          "alt": "Mumbaiya Mukhwas bottle with a ceramic bowl and a wooden serving spoon"
+        }
+      ],
+      "variants": []
+    },
+    {
       "id": "fennel",
       "name": "Roasted Fennel",
       "category": "seeds",
