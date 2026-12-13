@@ -1,0 +1,152 @@
+{
+  "brand": "Parv",
+  "announcement": "Discover a little crunch after every meal",
+  "hero": {
+    "title": "A little crunch. A lasting ritual.",
+    "body": "Explore familiar flavours and fresh takes on the Indian after-meal tradition."
+  },
+  "categories": [
+    {
+      "id": "heritage",
+      "name": "Heritage Blends",
+      "color": "#dbc6a8",
+      "introduction": "Explore blends inspired by familiar after-meal flavours.",
+      "description": "Browse the heritage collection by pack size and availability."
+    },
+    {
+      "id": "seeds",
+      "name": "Roasted Seeds",
+      "color": "#cbd6b9",
+      "introduction": "Discover roasted seed blends for the end of a meal.",
+      "description": "Compare toasted seed blends and fennel in the available pack sizes."
+    },
+    {
+      "id": "sweet",
+      "name": "Sweet & Tangy",
+      "color": "#e3c2b5",
+      "introduction": "Explore the brighter side of the range with tangy bites.",
+      "description": "Browse sweet and tangy options to share or add to a tasting set."
+    },
+    {
+      "id": "combos",
+      "name": "Combos & Gifts",
+      "color": "#d9c6d4",
+      "introduction": "Browse assortments for tasting, sharing and gifting.",
+      "description": "Compare the available sets by pack size and price."
+    }
+  ],
+  "products": [
+    {
+      "id": "fennel",
+      "name": "Roasted Fennel",
+      "category": "seeds",
+      "color": "#cbd6b9",
+      "variants": [
+        {
+          "id": "fennel-100",
+          "label": "100 g",
+          "price": 14900,
+          "mrp": 17900,
+          "available": true
+        },
+        {
+          "id": "fennel-200",
+          "label": "200 g",
+          "price": 26900,
+          "mrp": 31900,
+          "available": true
+        }
+      ],
+      "description": "A fennel blend in two pack sizes."
+    },
+    {
+      "id": "rose",
+      "name": "Rose & Fennel",
+      "category": "heritage",
+      "color": "#e3c2b5",
+      "variants": [
+        {
+          "id": "rose-100",
+          "label": "100 g",
+          "price": 17900,
+          "mrp": 19900,
+          "available": true
+        }
+      ],
+      "description": "A rose and fennel blend in a 100 g pack."
+    },
+    {
+      "id": "seed",
+      "name": "Toasted Seed Blend",
+      "category": "seeds",
+      "color": "#ddd2ad",
+      "variants": [
+        {
+          "id": "seed-100",
+          "label": "100 g",
+          "price": 18900,
+          "mrp": 21900,
+          "available": true
+        }
+      ],
+      "description": "A toasted seed blend in a 100 g pack."
+    },
+    {
+      "id": "tamarind",
+      "name": "Tangy Tamarind Bites",
+      "category": "sweet",
+      "color": "#d9c6d4",
+      "variants": [
+        {
+          "id": "tam-100",
+          "label": "100 g",
+          "price": 13900,
+          "mrp": 15900,
+          "available": true
+        }
+      ],
+      "description": "Tamarind bites in a 100 g pack."
+    },
+    {
+      "id": "tasting",
+      "name": "The Tasting Trio",
+      "category": "combos",
+      "color": "#dbc6a8",
+      "variants": [
+        {
+          "id": "trio-3",
+          "label": "Pack of 3",
+          "price": 44900,
+          "mrp": 51900,
+          "available": true
+        }
+      ],
+      "description": "A tasting set with three packs."
+    },
+    {
+      "id": "sharing",
+      "name": "The Sharing Box",
+      "category": "combos",
+      "color": "#cbd6b9",
+      "variants": [
+        {
+          "id": "sharing-4",
+          "label": "Pack of 4",
+          "price": 59900,
+          "mrp": 68900,
+          "available": true
+        }
+      ],
+      "description": "A sharing assortment with four packs."
+    }
+  ],
+  "reviews": [],
+  "social": {
+    "images": []
+  },
+  "footer": {},
+  "campaign": {
+    "title": "Bring something to the table",
+    "copy": "Explore tasting sets and gift boxes for hosts, guests and everyone who stays for one more spoonful."
+  }
+}

@@ -1,0 +1,34 @@
+export type Variant = { id: string; label: string; price: number; mrp: number; available: boolean };
+export type Photo = { src: string; alt: string };
+export type Seo = { title?: string; description?: string };
+export type EditorialBlock = { heading?: string; text: string; links?: { label: string; href: string }[] };
+export type Editorial = { introduction?: string; sections: EditorialBlock[]; seo?: Seo };
+export type Article = { slug: string; title: string; summary: string; seo: Required<Seo>; image: Photo; sections: EditorialBlock[]; published_at: string; updated_at?: string };
+export type Product = {
+  id: string;
+  name: string;
+  slug?: string;
+  description?: string;
+  ingredients?: string[];
+  photos?: Photo[];
+  seo?: Seo;
+  category: string;
+  color: string;
+  image?: string;
+  rating?: { value: number; count: number };
+  variants: Variant[];
+};
+export type Category = { id: string; slug?: string; name: string; color: string; image?: string; imageAlt?: string; introduction?: string; description?: string; seo?: Seo };
+export type StoreContent = {
+  brand: string;
+  announcement: string;
+  hero: { title: string; body: string; desktopImage?: string; mobileImage?: string };
+  categories: Category[];
+  products: Product[];
+  reviews: { quote: string; author: string }[];
+  social: { href?: string; images: { src: string; alt: string }[] };
+  footer: { email?: string };
+  logo?: string;
+  pages?: Partial<Record<"about-us" | "contact-us" | "shipping-policy" | "return-refund-policy" | "privacy-policy" | "terms-and-conditions", Editorial>>;
+  campaign: { title: string; copy: string; image?: string };
+};
