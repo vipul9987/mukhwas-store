@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { Product, Variant } from "@/types/catalog";
 import { money } from "@/lib/utils/money";
 
@@ -24,6 +25,6 @@ export function CartDrawer({ lines, update, close }: { lines: Line[]; update: (i
       <div><strong>{money(variant.price * quantity)}</strong><button className="text-link remove" onClick={() => update(variant.id, 0)} aria-label={`Remove ${product.name} ${variant.label}`}>Remove</button></div>
     </li>)}</ul>
     <div className="drawer-total"><strong>Subtotal</strong><strong>{money(total)}</strong></div>
-    <p className="drawer-note">Checkout opens in a later storefront phase.</p>
+    <Link href="/checkout/" className="btn checkout-btn" onClick={close}>Proceed to checkout</Link>
   </>;
 }

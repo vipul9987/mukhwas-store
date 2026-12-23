@@ -1,0 +1,17 @@
+export default function Loading() {
+  return <main id="main" className="wrap inner-page">
+    <div className="skeleton-page">
+      <div className="skeleton skeleton-breadcrumb" />
+      <div className="skeleton skeleton-title" />
+      <div className="skeleton-grid">
+        {Array.from({ length: 4 }, (_, i) => <div key={i} className="skeleton-card">
+          <div className="skeleton skeleton-image" />
+          <div className="skeleton-card-body">
+            <div className="skeleton skeleton-line" />
+            <div className="skeleton skeleton-line short" />
+          </div>
+        </div>)}
+      </div>
+    </div>
+  </main>;
+}

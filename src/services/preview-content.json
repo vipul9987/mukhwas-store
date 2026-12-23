@@ -40,188 +40,187 @@
     {
       "id": "shahi-gulab-mukhwas",
       "name": "Shahi Gulab Mukhwas",
+      "slug": "shahi-gulab-mukhwas",
       "category": "heritage",
       "color": "#FCE9E5",
+      "description": "A fragrant heritage blend of rose petals, fennel seeds, and aromatic spices. Perfect as an after-meal palate cleanser or a luxurious everyday ritual.",
+      "ingredients": ["Rose Petals", "Fennel Seeds", "Sugar-Coated Saunf", "Coconut Flakes", "Cardamom", "Mishri"],
+      "rating": { "value": 4.7, "count": 128 },
       "photos": [
-        {
-          "src": "/products/shahi-gulab-mukhwas/bottle-front.webp",
-          "alt": "Parv Shahi Gulab Mukhwas bottle, front label"
-        },
-        {
-          "src": "/products/shahi-gulab-mukhwas/bottle-and-rose.webp",
-          "alt": "Shahi Gulab Mukhwas bottle with a brass bowl and red rose"
-        },
-        {
-          "src": "/products/shahi-gulab-mukhwas/bottle-and-bowls.webp",
-          "alt": "Shahi Gulab Mukhwas bottle surrounded by bowls and rose petals"
-        },
-        {
-          "src": "/products/shahi-gulab-mukhwas/kitchen-serving.webp",
-          "alt": "Shahi Gulab Mukhwas bottle and serving bowl on a kitchen table"
-        },
-        {
-          "src": "/products/shahi-gulab-mukhwas/bottle-white-background.webp",
-          "alt": "Shahi Gulab Mukhwas bottle on a white background"
-        },
-        {
-          "src": "/products/shahi-gulab-mukhwas/bottle-and-glass-bowl.webp",
-          "alt": "Shahi Gulab Mukhwas bottle beside a glass serving bowl"
-        },
-        {
-          "src": "/products/shahi-gulab-mukhwas/mukhwas-close-up.webp",
-          "alt": "Close-up of Shahi Gulab Mukhwas in a glass bowl"
-        }
+        { "src": "/products/shahi-gulab-mukhwas/bottle-front.webp", "alt": "Parv Shahi Gulab Mukhwas bottle, front label" },
+        { "src": "/products/shahi-gulab-mukhwas/bottle-and-rose.webp", "alt": "Shahi Gulab Mukhwas bottle with a brass bowl and red rose" },
+        { "src": "/products/shahi-gulab-mukhwas/bottle-and-bowls.webp", "alt": "Shahi Gulab Mukhwas bottle surrounded by bowls and rose petals" },
+        { "src": "/products/shahi-gulab-mukhwas/kitchen-serving.webp", "alt": "Shahi Gulab Mukhwas bottle and serving bowl on a kitchen table" },
+        { "src": "/products/shahi-gulab-mukhwas/bottle-white-background.webp", "alt": "Shahi Gulab Mukhwas bottle on a white background" },
+        { "src": "/products/shahi-gulab-mukhwas/bottle-and-glass-bowl.webp", "alt": "Shahi Gulab Mukhwas bottle beside a glass serving bowl" },
+        { "src": "/products/shahi-gulab-mukhwas/mukhwas-close-up.webp", "alt": "Close-up of Shahi Gulab Mukhwas in a glass bowl" }
       ],
-      "variants": []
+      "variants": [
+        { "id": "shahi-50", "label": "50 g", "price": 11900, "mrp": 14900, "available": true },
+        { "id": "shahi-100", "label": "100 g", "price": 19900, "mrp": 24900, "available": true },
+        { "id": "shahi-200", "label": "200 g", "price": 34900, "mrp": 44900, "available": true }
+      ]
     },
     {
       "id": "mumbaiya-mukhwas",
       "name": "Mumbaiya Mukhwas",
+      "slug": "mumbaiya-mukhwas",
       "category": "heritage",
       "color": "#D0E2D0",
+      "description": "An iconic Mumbai-style mix of roasted seeds, dried fruits, and tangy spices. The perfect balance of crunch and zing.",
+      "ingredients": ["Sesame Seeds", "Flax Seeds", "Watermelon Seeds", "Dried Mango", "Peanuts", "Green Cardamom", "Salt"],
+      "rating": { "value": 4.8, "count": 203 },
       "photos": [
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-front.webp",
-          "alt": "Parv Mumbaiya Mukhwas bottle on a stone stand, front label"
-        },
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-green-backdrop.webp",
-          "alt": "Mumbaiya Mukhwas bottle against a green backdrop with a brass bowl"
-        },
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-and-bowls.webp",
-          "alt": "Mumbaiya Mukhwas bottle surrounded by bowls on a stone slab"
-        },
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-with-flowers.webp",
-          "alt": "Mumbaiya Mukhwas bottle with white flowers and a gold serving bowl"
-        },
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-and-glass-bowl.webp",
-          "alt": "Mumbaiya Mukhwas bottle beside a glass serving bowl"
-        },
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-and-wooden-bowl.webp",
-          "alt": "Mumbaiya Mukhwas bottle on a marble stand beside a wooden bowl"
-        },
-        {
-          "src": "/products/mumbaiya-mukhwas/bottle-and-serving-spoon.webp",
-          "alt": "Mumbaiya Mukhwas bottle with a ceramic bowl and a wooden serving spoon"
-        }
+        { "src": "/products/mumbaiya-mukhwas/bottle-front.webp", "alt": "Parv Mumbaiya Mukhwas bottle on a stone stand, front label" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-green-backdrop.webp", "alt": "Mumbaiya Mukhwas bottle against a green backdrop with a brass bowl" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-and-bowls.webp", "alt": "Mumbaiya Mukhwas bottle surrounded by bowls on a stone slab" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-with-flowers.webp", "alt": "Mumbaiya Mukhwas bottle with white flowers and a gold serving bowl" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-and-glass-bowl.webp", "alt": "Mumbaiya Mukhwas bottle beside a glass serving bowl" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-and-wooden-bowl.webp", "alt": "Mumbaiya Mukhwas bottle on a marble stand beside a wooden bowl" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-and-serving-spoon.webp", "alt": "Mumbaiya Mukhwas bottle with a ceramic bowl and a wooden serving spoon" }
       ],
-      "variants": []
+      "variants": [
+        { "id": "mum-50", "label": "50 g", "price": 10900, "mrp": 13900, "available": false },
+        { "id": "mum-100", "label": "100 g", "price": 17900, "mrp": 22900, "available": true },
+        { "id": "mum-200", "label": "200 g", "price": 32900, "mrp": 41900, "available": true }
+      ]
     },
     {
       "id": "fennel",
       "name": "Roasted Fennel",
       "category": "seeds",
       "color": "#E9EDDF",
+      "description": "A fennel blend in two pack sizes.",
+      "ingredients": ["Roasted Fennel Seeds", "Rock Salt", "Ajwain"],
+      "rating": { "value": 4.5, "count": 87 },
       "variants": [
-        {
-          "id": "fennel-100",
-          "label": "100 g",
-          "price": 14900,
-          "mrp": 17900,
-          "available": true
-        },
-        {
-          "id": "fennel-200",
-          "label": "200 g",
-          "price": 26900,
-          "mrp": 31900,
-          "available": true
-        }
-      ],
-      "description": "A fennel blend in two pack sizes."
+        { "id": "fennel-100", "label": "100 g", "price": 14900, "mrp": 17900, "available": true },
+        { "id": "fennel-200", "label": "200 g", "price": 26900, "mrp": 31900, "available": true }
+      ]
     },
     {
       "id": "rose",
       "name": "Rose & Fennel",
       "category": "heritage",
       "color": "#FCE9E5",
+      "description": "A rose and fennel blend in a 100 g pack.",
+      "ingredients": ["Rose Petals", "Fennel Seeds", "Cardamom", "Mishri"],
+      "rating": { "value": 4.6, "count": 65 },
       "variants": [
-        {
-          "id": "rose-100",
-          "label": "100 g",
-          "price": 17900,
-          "mrp": 19900,
-          "available": true
-        }
-      ],
-      "description": "A rose and fennel blend in a 100 g pack."
+        { "id": "rose-100", "label": "100 g", "price": 17900, "mrp": 19900, "available": true }
+      ]
     },
     {
       "id": "seed",
       "name": "Toasted Seed Blend",
       "category": "seeds",
       "color": "#EDF2D9",
+      "description": "A toasted seed blend in a 100 g pack.",
+      "ingredients": ["Flax Seeds", "Sesame Seeds", "Watermelon Seeds", "Pumpkin Seeds", "Himalayan Pink Salt"],
+      "rating": { "value": 4.4, "count": 52 },
       "variants": [
-        {
-          "id": "seed-100",
-          "label": "100 g",
-          "price": 18900,
-          "mrp": 21900,
-          "available": true
-        }
-      ],
-      "description": "A toasted seed blend in a 100 g pack."
+        { "id": "seed-100", "label": "100 g", "price": 18900, "mrp": 21900, "available": true }
+      ]
     },
     {
       "id": "tamarind",
       "name": "Tangy Tamarind Bites",
       "category": "sweet",
       "color": "#F8EDE4",
+      "description": "Tamarind bites in a 100 g pack.",
+      "ingredients": ["Tamarind Pulp", "Jaggery", "Cumin", "Black Salt", "Ginger Powder"],
+      "rating": { "value": 4.3, "count": 41 },
       "variants": [
-        {
-          "id": "tam-100",
-          "label": "100 g",
-          "price": 13900,
-          "mrp": 15900,
-          "available": true
-        }
-      ],
-      "description": "Tamarind bites in a 100 g pack."
+        { "id": "tam-100", "label": "100 g", "price": 13900, "mrp": 15900, "available": true }
+      ]
     },
     {
       "id": "tasting",
       "name": "The Tasting Trio",
       "category": "combos",
       "color": "#FCE9E5",
+      "description": "A curated set of three signature blends — perfect for exploring the range or gifting someone special.",
+      "rating": { "value": 4.9, "count": 76 },
       "variants": [
-        {
-          "id": "trio-3",
-          "label": "Pack of 3",
-          "price": 44900,
-          "mrp": 51900,
-          "available": true
-        }
-      ],
-      "description": "A tasting set with three packs."
+        { "id": "trio-3", "label": "Pack of 3", "price": 44900, "mrp": 51900, "available": true }
+      ]
     },
     {
       "id": "sharing",
       "name": "The Sharing Box",
       "category": "combos",
       "color": "#E9EDDF",
+      "description": "Four bestselling blends in a premium box. Great for dinner parties, festive occasions, and thoughtful gifts.",
+      "rating": { "value": 4.8, "count": 34 },
       "variants": [
-        {
-          "id": "sharing-4",
-          "label": "Pack of 4",
-          "price": 59900,
-          "mrp": 68900,
-          "available": true
-        }
-      ],
-      "description": "A sharing assortment with four packs."
+        { "id": "sharing-4", "label": "Pack of 4", "price": 59900, "mrp": 68900, "available": true }
+      ]
     }
   ],
-  "reviews": [],
+  "reviews": [
+    { "quote": "The Shahi Gulab is unlike anything I've tasted. It's become a post-dinner ritual at our house.", "author": "Priya M." },
+    { "quote": "Gifted The Tasting Trio to my parents and they absolutely loved it. Beautiful packaging too.", "author": "Arjun K." },
+    { "quote": "The Mumbaiya mix reminds me of the best paan shops in Mumbai. Perfectly balanced.", "author": "Sneha D." },
+    { "quote": "We keep the Roasted Fennel on the dining table now. Even my kids love it after meals.", "author": "Rahul S." }
+  ],
   "social": {
+    "href": "https://instagram.com/parvmukhwas",
     "images": []
   },
-  "footer": {},
+  "footer": {
+    "email": "hello@parv.in"
+  },
+  "logo": "/images/parv-logo.png",
   "campaign": {
     "title": "Bring something to the table",
     "copy": "Explore tasting sets and gift boxes for hosts, guests and everyone who stays for one more spoonful."
+  },
+  "pages": {
+    "about-us": {
+      "introduction": "Parv began with a simple idea — to bring the joy of the Indian after-meal moment to every table.",
+      "sections": [
+        { "heading": "Our Story", "text": "Growing up, the best part of every meal was what came after — a small handful of mukhwas passed around the table. At Parv, we bottle that tradition with carefully sourced ingredients, time-tested recipes, and a modern touch.\n\nEvery blend is crafted in small batches using whole spices, premium seeds, and natural flavourings. No artificial colours, no shortcuts." },
+        { "heading": "What We Believe", "text": "We believe the simplest rituals hold the most meaning. A pinch of mukhwas after a meal is more than a palate cleanser — it's a pause, a shared moment, a small celebration of flavour.\n\nParv exists to make that moment a little more special." }
+      ]
+    },
+    "contact-us": {
+      "introduction": "We'd love to hear from you — whether it's about our products, wholesale enquiries, or just to say hello.",
+      "sections": [
+        { "heading": "Get in Touch", "text": "For product enquiries, order support, or feedback, drop us an email and we'll get back to you within 24 hours." },
+        { "heading": "Wholesale & Gifting", "text": "Looking to stock Parv at your store or order custom gift sets for an event? Write to us at hello@parv.in with your requirements and we'll share our wholesale catalogue." }
+      ]
+    },
+    "shipping-policy": {
+      "introduction": "We ship across India. Here's everything you need to know about delivery.",
+      "sections": [
+        { "heading": "Delivery Timeline", "text": "Orders are dispatched within 1–2 business days. Standard delivery takes 4–7 business days depending on your location. Metro cities typically receive orders within 3–5 days." },
+        { "heading": "Shipping Charges", "text": "We offer free shipping on orders above ₹499. For orders below ₹499, a flat shipping fee of ₹49 applies." },
+        { "heading": "Tracking", "text": "Once your order is dispatched, you'll receive a tracking link via email and SMS. You can use this to track your package in real time." }
+      ]
+    },
+    "return-refund-policy": {
+      "introduction": "Your satisfaction matters to us. If something isn't right, we'll make it right.",
+      "sections": [
+        { "heading": "Returns", "text": "Due to the nature of food products, we do not accept returns on opened items. If you receive a damaged or incorrect product, please contact us within 48 hours of delivery with photos and we'll arrange a replacement or refund." },
+        { "heading": "Refunds", "text": "Approved refunds are processed within 5–7 business days to your original payment method. For COD orders, refunds are credited to your bank account." },
+        { "heading": "Cancellations", "text": "Orders can be cancelled within 2 hours of placing them. After that, the order enters processing and cannot be cancelled." }
+      ]
+    },
+    "privacy-policy": {
+      "introduction": "We respect your privacy and are committed to protecting your personal information.",
+      "sections": [
+        { "heading": "Information We Collect", "text": "We collect information you provide when placing an order — your name, email, phone number, and delivery address. We also collect browsing data through cookies to improve your experience." },
+        { "heading": "How We Use Your Information", "text": "Your information is used to process orders, send order updates, and improve our products and services. We never sell your personal data to third parties." },
+        { "heading": "Data Security", "text": "We use industry-standard security measures including SSL encryption to protect your data. Payment information is processed securely through our payment partners and is never stored on our servers." }
+      ]
+    },
+    "terms-and-conditions": {
+      "introduction": "By using this website, you agree to the following terms and conditions.",
+      "sections": [
+        { "heading": "General", "text": "This website is operated by Parv. By accessing or purchasing from this site, you agree to be bound by these terms. We reserve the right to update these terms at any time." },
+        { "heading": "Products & Pricing", "text": "All prices are listed in Indian Rupees (INR) and include applicable taxes. While we strive to keep product information accurate, we reserve the right to correct any errors in pricing or descriptions." },
+        { "heading": "Limitation of Liability", "text": "Parv shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or services. Our liability is limited to the purchase price of the products ordered." }
+      ]
+    }
   }
 }

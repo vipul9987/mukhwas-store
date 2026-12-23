@@ -4,15 +4,17 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { CartContext, readCart, type Cart } from "@/hooks/use-cart";
+import { AuthContext, useAuthListener } from "@/hooks/use-auth";
 import { Icon } from "@/components/ui/icon";
 import { SearchBar } from "./search-bar";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import type { Product } from "@/types/catalog";
 
-const links = [["Shop", "/shop/"], ["Collections", "/#collections"], ["Combos & Gifts", "/#combos"], ["Our Story", "/about-us/"], ["Blog", "/blog/"]];
+const links = [["Shop", "/shop/"], ["Collections", "/#collections"], ["Combos & Gifts", "/#combos"], ["Our Story", "/about-us/"], ["Blog", "/blog/"], ["Account", "/account/"]];
 type Panel = "bag" | "search" | "menu";
 
 export function StoreShell({ brand, announcement, products, children }: { brand: string; announcement: string; products: Product[]; children: ReactNode }) {
+  const auth = useAuthListener();
   const [cart, setCart] = useState<Cart>({});
   const [ready, setReady] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -57,13 +59,13 @@ export function StoreShell({ brand, announcement, products, children }: { brand:
     .map(variant => ({ product, variant, quantity: cart[variant.id] })));
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 
-  return <CartContext.Provider value={(id, quantity = 1) => {
+  return <AuthContext.Provider value={auth}><CartContext.Provider value={(id, quantity = 1) => {
     setCart(current => ({ ...current, [id]: Math.min(99, (current[id] ?? 0) + quantity) }));
     open("bag");
   }}>
     <a className="skip" href="#main">Skip to content</a>
     <div className="announcement">{announcement}</div>
-    <header className="site-header"><HeaderControls brand={brand} count={count} open={open} /></header>
+    <header className="site-header"><HeaderControls brand={brand} count={count} open={open} user={auth.user} /></header>
     {children}
     <dialog ref={dialog} className="drawer" aria-labelledby="panel-title" onCancel={e => { e.preventDefault(); close(); }}
       onClick={e => { if (e.target === e.currentTarget) close(); }}>
@@ -76,15 +78,16 @@ export function StoreShell({ brand, announcement, products, children }: { brand:
         {panel === "menu" && <nav className="drawer-nav" aria-label="Mobile menu">{links.map(([name, href]) => <Link key={href} href={href} onClick={close}>{name}</Link>)}</nav>}
       </div>
     </dialog>
-  </CartContext.Provider>;
+  </CartContext.Provider></AuthContext.Provider>;
 }
 
-function HeaderControls({ brand, count, open }: { brand: string; count: number; open: (next: Panel) => void }) {
+function HeaderControls({ brand, count, open, user }: { brand: string; count: number; open: (next: Panel) => void; user: import("@supabase/supabase-js").User | null }) {
   return <div className="wrap nav-row">
     <button className="icon-button menu-trigger" aria-label="Open menu" onClick={() => open("menu")}><Icon name="menu" /></button>
     <Link className="wordmark" href="/" aria-label={`${brand} home`}>{brand}<span>.</span></Link>
     <nav className="desktop-nav" aria-label="Main menu">{links.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}</nav>
     <div className="nav-tools">
+      <Link className="icon-button" href={user ? "/account/" : "/account/login/"} aria-label={user ? "My account" : "Log in"}><Icon name="user" /></Link>
       <button className="icon-button" aria-label="Search products" onClick={() => open("search")}><Icon name="search" /></button>
       <button className="icon-button" aria-label={`Open bag, ${count} items`} onClick={() => open("bag")}><Icon name="bag" /><span className="bag-count">{count}</span></button>
     </div>
