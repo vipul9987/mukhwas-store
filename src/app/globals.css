@@ -346,3 +346,23 @@ p { margin: 0; }
 .contact-form textarea { resize: vertical; min-height: 120px; }
 .contact-form select:focus, .contact-form textarea:focus { outline: 2px solid var(--green); outline-offset: -1px; }
 .contact-success { color: var(--green); font-weight: 600; }
+
+/* Testimonial slider */
+.testimonial-slider { position: relative; max-width: 720px; margin-inline: auto; overflow: hidden; }
+.testimonial-track { display: flex; gap: 24px; overflow: hidden; }
+.testimonial-slide { flex: 0 0 100%; min-width: 0; margin: 0; padding: 32px 40px; background: var(--light); text-align: center; opacity: 0; position: absolute; transition: opacity .45s ease; pointer-events: none; }
+.testimonial-slide.active { opacity: 1; position: relative; pointer-events: auto; }
+.testimonial-quote { display: block; font-family: var(--heading); font-size: 56px; line-height: 1; color: var(--green); margin-bottom: -8px; }
+.testimonial-slide p { font-size: 18px; line-height: 1.6; font-style: italic; }
+.testimonial-slide footer { margin-top: 16px; font-weight: 700; font-size: 15px; font-style: normal; }
+.testimonial-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
+.testimonial-arrow { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--control-line); background: var(--light); font-size: 22px; color: var(--green); cursor: pointer; transition: background .15s; }
+.testimonial-arrow:hover { background: var(--green-tint); }
+.testimonial-dots { display: flex; gap: 8px; }
+.testimonial-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--control-line); background: transparent; padding: 0; cursor: pointer; transition: background .15s; }
+.testimonial-dot.active { background: var(--green); border-color: var(--green); }
+@media (max-width: 740px) {
+  .testimonial-slide { padding: 24px 20px; }
+  .testimonial-slide p { font-size: 16px; }
+  .testimonial-quote { font-size: 44px; }
+}

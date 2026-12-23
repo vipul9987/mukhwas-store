@@ -4,6 +4,7 @@ import type { Category, StoreContent } from "@/types/catalog";
 import { Media } from "@/components/ui/media";
 import { ProductGrid, ProductCarousel } from "@/components/products/product-lists";
 import { Newsletter } from "./newsletter";
+import { TestimonialSlider } from "./testimonial-slider";
 
 function CategoryCard({ category }: { category: Category }) {
   return <Link className="category-card" href={collectionPath(category)}>
@@ -73,7 +74,7 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
       <div className="section wrap"><PromotionalBanner campaign={campaign} /></div>
 
       {(reviews.length > 0 || preview) && <section className="section wrap"><h2>From our customers</h2>
-        {reviews.length ? <div className="review-grid">{reviews.map(({ quote, author }) => <blockquote key={`${author}-${quote}`}><p>{quote}</p><footer>{author}</footer></blockquote>)}</div>
+        {reviews.length ? <TestimonialSlider reviews={reviews} />
           : <p className="section-note">Customer reviews will appear here.</p>}
       </section>}
 
