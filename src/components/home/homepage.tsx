@@ -1,127 +1,141 @@
 import Link from "next/link";
-import type { Category, StoreContent } from "@/types/catalog";
-import { Media } from "@/components/ui/media";
-import { ProductCard } from "@/components/products/product-card";
-import { ProductCarousel } from "@/components/products/product-lists";
+import type { StoreContent } from "@/types/catalog";
+import { HeroCarousel } from "./hero-carousel";
+import { CategoryCarousel } from "./category-carousel";
+import { ArrivalsCarousel } from "./arrivals-carousel";
+import { BestsellerCards } from "./bestseller-cards";
+import { ReviewCarousel } from "./review-carousel";
+import { FaqAccordion } from "./faq-accordion";
 import { Newsletter } from "./newsletter";
-import { TestimonialSlider } from "./testimonial-slider";
 
-const categoryMeta: Record<string, { image: string; label: string }> = {
-  mukhwas: { image: "/products/shahi-gulab-mukhwas/bottle-front.webp", label: "Mukhwas" },
-  goli: { image: "/products/jeera-goli/bottle-front.webp", label: "Goli & Vati" },
-  supari: { image: "/products/rasili-supari/bottle-front.webp", label: "Supari" },
-  combos: { image: "/products/mumbaiya-mukhwas/bottle-front.webp", label: "Combos & Gifts" },
+const heroSlides = [
+  {
+    image: "/banners/mumbaiya-home-hero.webp",
+    title: "A little crunch.\nA lasting ritual.",
+    body: "Explore familiar flavours and fresh takes on the Indian after-meal tradition.",
+    cta: "Shop mukhwas",
+    href: "/shop/",
+  },
+];
+
+const shopCategories = [
+  { id: "sweet", name: "Sweet Mukhwas", image: "/products/shahi-gulab-mukhwas/bottle-front.webp", color: "#FCE9E5", href: "/collections/mukhwas/" },
+  { id: "salted", name: "Salted Mukhwas", image: "/products/jodhpuri-mukhwas/bottle-front.webp", color: "#F2E2CB", href: "/collections/mukhwas/" },
+  { id: "paan", name: "Paan & Supari", image: "/products/rasili-supari/bottle-front.webp", color: "#F2DDD0", href: "/collections/supari/" },
+  { id: "combos", name: "Combos & Gifts", image: "/products/mumbaiya-mukhwas/bottle-front.webp", color: "#E9EDDF", href: "/collections/combos/" },
+];
+
+const newArrivalIds = ["rasili-supari", "dilkhus-mukhwas", "podina-vati", "nimbu-vati"];
+
+const bestsellerBackdrops: Record<string, string> = {
+  "shahi-gulab-mukhwas": "/products/shahi-gulab-mukhwas/bottle-and-rose.webp",
+  "jodhpuri-mukhwas": "/products/jodhpuri-mukhwas/bottle-back.webp",
 };
 
-function CategoryTile({ category }: { category: Category }) {
-  const meta = categoryMeta[category.id];
-  return <Link className="cat-tile" href={`/collections/${category.id}/`}>
-    <div className="cat-tile-img" style={{ backgroundColor: category.color }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={meta?.image ?? ""} alt={category.name} loading="lazy" />
-    </div>
-    <h3>{meta?.label ?? category.name}</h3>
-  </Link>;
-}
+const faqItems = [
+  {
+    question: "Which mukhwas should I try first?",
+    answer: "Try Shahi Gulab for a sweet floral taste or Jodhpuri for a savoury crunch. Both are bestsellers and a great starting point.",
+  },
+  {
+    question: "How much does shipping cost?",
+    answer: "We offer free shipping on orders above ₹499. For orders below ₹499, a flat shipping fee of ₹49 applies. We ship across India.",
+  },
+  {
+    question: "When will my order arrive?",
+    answer: "Orders are dispatched within 1–2 business days. Standard delivery takes 4–7 business days depending on your location. Metro cities typically receive orders within 3–5 days.",
+  },
+  {
+    question: "What if my order arrives damaged?",
+    answer: "If you receive a damaged or incorrect product, please contact us within 48 hours of delivery with photos and we'll arrange a replacement or refund.",
+  },
+];
 
 export function Homepage({ content, preview }: { content: StoreContent; preview: boolean }) {
-  const { brand, hero, categories, products, reviews, social } = content;
-  const combos = products.filter(p => p.category === "combos");
-  const bestsellers = products.filter(p => p.category !== "combos");
+  const { products, reviews } = content;
+  const arrivals = newArrivalIds.map(id => products.find(p => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
+  const bestsellers = [products.find(p => p.id === "shahi-gulab-mukhwas"), products.find(p => p.id === "jodhpuri-mukhwas")].filter((p): p is NonNullable<typeof p> => !!p);
+  const comboProducts = ["shahi-gulab-mukhwas", "dilkhus-mukhwas", "mumbaiya-mukhwas"];
+  const comboBottles = comboProducts.map(id => products.find(p => p.id === id)?.photos?.[0]?.src).filter(Boolean) as string[];
 
   return <>
     <main id="main">
-      {/* Hero */}
-      <section className="hero" aria-labelledby="hero-title">
-        {(hero.desktopImage || hero.mobileImage)
-          ? <picture className="hero-image">
-              {hero.mobileImage && <source media="(max-width: 740px)" srcSet={hero.mobileImage} />}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hero.desktopImage ?? hero.mobileImage} alt="" fetchPriority="high" />
-            </picture>
-          : <div className="hero-art" aria-hidden="true"><span className="hero-disc" /><span className="hero-pack first"><b>{brand}.</b><small>FENNEL BLEND</small></span><span className="hero-pack second"><b>{brand}.</b><small>ROASTED SEEDS</small></span><span className="hero-pack third"><b>{brand}.</b><small>ROSE BLEND</small></span></div>}
-        <div className="wrap hero-inner"><div>
-          <h1 id="hero-title">{hero.title}</h1><p>{hero.body}</p>
-          <a className="btn" href="/shop/">Shop mukhwas <span aria-hidden="true">↗</span></a>
-        </div></div>
+      {/* 2. Hero Carousel */}
+      <HeroCarousel slides={heroSlides} />
+
+      {/* 3. Delivery Strip */}
+      <div className="delivery-strip">
+        <div className="wrap delivery-strip-inner">
+          <span>Free shipping above ₹499</span>
+          <span className="delivery-sep" aria-hidden="true">+</span>
+          <span>Dispatch in 1–2 business days</span>
+          <span className="delivery-sep" aria-hidden="true">+</span>
+          <span>India-wide delivery</span>
+        </div>
+      </div>
+
+      {/* 4. Shop by Category */}
+      <section className="hp-section wrap" aria-labelledby="cat-title">
+        <h2 id="cat-title" className="hp-heading">Shop by Category</h2>
+        <CategoryCarousel categories={shopCategories} />
       </section>
 
-      {/* Category Tiles */}
-      {categories.length > 0 && <section className="section wrap" aria-labelledby="cat-title">
-        <h2 id="cat-title">Find Your Perfect Mukhwas</h2>
-        <p className="section-subtitle">From sweet to savoury, explore our range of mouth fresheners and digestives.</p>
-        <div className="cat-tiles">{categories.map(c => <CategoryTile key={c.id} category={c} />)}</div>
+      {/* 5. New Arrivals */}
+      {arrivals.length > 0 && <section className="hp-section wrap" aria-labelledby="arrivals-title">
+        <h2 id="arrivals-title" className="hp-heading">New Arrivals</h2>
+        <ArrivalsCarousel products={arrivals} />
       </section>}
 
-      {/* Bestsellers */}
-      {bestsellers.length > 0 && <section className="section bestsellers-section" aria-labelledby="best-title">
-        <div className="wrap">
-          <h2 id="best-title">Our Bestsellers</h2>
-          <p className="section-subtitle">Loved by thousands across India — try our most popular blends.</p>
-          <div className="product-grid">{bestsellers.slice(0, 8).map(p => <ProductCard key={p.id} product={p} />)}</div>
-          <div style={{ textAlign: "center", marginTop: "2rem" }}>
-            <Link className="btn btn-outline" href="/shop/">View all products <span aria-hidden="true">→</span></Link>
+      {/* 6. Combos Promotional Banner */}
+      <section className="hp-section wrap">
+        <div className="combos-banner">
+          <div className="combos-banner-copy">
+            <h2>Mukhwas combos</h2>
+            <p>Try Shahi Gulab, Dilkhus and Mumbaiya together.</p>
+            <Link className="combos-banner-cta" href="/collections/combos/">Shop combos <span aria-hidden="true">→</span></Link>
           </div>
-        </div>
-      </section>}
-
-      {/* Combos */}
-      {combos.length > 0 && <section className="section wrap" id="combos">
-        <h2>Combos & Gift Sets</h2>
-        <p className="section-subtitle">Curated sets for tasting, sharing, and gifting — save more when you bundle.</p>
-        <ProductCarousel products={combos} label="Mukhwas combos" />
-      </section>}
-
-      {/* Why Parv */}
-      <section className="why-section">
-        <div className="wrap">
-          <h2>Why Parv?</h2>
-          <div className="why-grid">
-            <div className="why-card">
-              <span className="why-icon" aria-hidden="true">&#10024;</span>
-              <h3>Premium Ingredients</h3>
-              <p>Handpicked whole spices, seeds, and natural flavours in every blend.</p>
-            </div>
-            <div className="why-card">
-              <span className="why-icon" aria-hidden="true">&#127807;</span>
-              <h3>100% Vegetarian</h3>
-              <p>All products are pure vegetarian and made with care.</p>
-            </div>
-            <div className="why-card">
-              <span className="why-icon" aria-hidden="true">&#128230;</span>
-              <h3>Fresh & Sealed</h3>
-              <p>Every bottle is sealed fresh to preserve aroma and crunch.</p>
-            </div>
-            <div className="why-card">
-              <span className="why-icon" aria-hidden="true">&#128666;</span>
-              <h3>All-India Delivery</h3>
-              <p>Free shipping above &#8377;499. Dispatched within 1-2 days.</p>
-            </div>
+          <div className="combos-banner-bottles">
+            {comboBottles.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={src} alt="" loading="lazy" />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Customer Reviews */}
-      {(reviews.length > 0 || preview) && <section className="section wrap"><h2>What Our Customers Say</h2>
-        <p className="section-subtitle">Real reviews from real mukhwas lovers.</p>
-        {reviews.length ? <TestimonialSlider reviews={reviews} />
-          : <p className="section-note">Customer reviews will appear here.</p>}
+      {/* 7. Our Bestsellers */}
+      {bestsellers.length > 0 && <section className="hp-section wrap" aria-labelledby="best-title">
+        <h2 id="best-title" className="hp-heading">Our Bestsellers</h2>
+        <BestsellerCards products={bestsellers} backdrops={bestsellerBackdrops} />
+        <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
+          <Link className="text-link" href="/shop/">View all products <span aria-hidden="true">→</span></Link>
+        </div>
       </section>}
 
-      {/* Instagram */}
-      {(social.images.length > 0 || social.href || preview) && <section className="section wrap"><h2>Follow Us on Instagram</h2>
-        <p className="section-subtitle">Join our community of mukhwas lovers.</p>
-        <div className="social-grid">{social.images.length
-          ? social.images.map(image => <Media key={image.src} src={image.src} alt={image.alt} />)
-          : ["var(--cream)", "var(--green-tint)", "var(--peach)", "var(--light)"].map(color => <Media key={color} alt="" color={color} />)}</div>
-        {social.href && <a className="text-link" href={social.href}>Visit Instagram ↗</a>}
+      {/* 8. Customer Reviews */}
+      {(reviews.length > 0 || preview) && <section className="reviews-section" aria-labelledby="reviews-title">
+        <div className="wrap">
+          <div className="reviews-head">
+            <h2 id="reviews-title" className="hp-heading" style={{ marginBottom: 0 }}>What Our Customers Say</h2>
+          </div>
+          {reviews.length > 0
+            ? <ReviewCarousel reviews={reviews.map(r => ({ quote: r.quote, author: r.author }))} />
+            : <p className="section-note">Customer reviews will appear here.</p>}
+        </div>
       </section>}
+
+      {/* 9. FAQ */}
+      <section className="hp-section wrap" aria-labelledby="faq-title">
+        <h2 id="faq-title" className="hp-heading">Frequently Asked Questions</h2>
+        <FaqAccordion items={faqItems} />
+      </section>
+
+      {/* 10. Customer Reels — hidden until real videos are available */}
     </main>
 
-    {/* Newsletter */}
+    {/* 11. Newsletter */}
     <section className="newsletter"><div className="wrap newsletter-inner">
       <div><h2>Good things in your inbox</h2><p>News about new blends, gift sets and offers.</p></div><Newsletter />
     </div></section>
-
   </>;
 }
