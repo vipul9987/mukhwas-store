@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
 import { publicStoreClient } from "@/lib/supabase/server";
 
 export async function POST(request: NextRequest) {
@@ -15,12 +16,30 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ orderId: mockId, orderNumber: "PARV-PREVIEW-0001" });
   }
 
+  // Extract authenticated user if available
+  let userId: string | null = null;
+  const authHeader = request.headers.get("authorization");
+  const accessToken = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
+  if (accessToken) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    if (url && key) {
+      const authClient = createClient(url, key, {
+        global: { headers: { Authorization: `Bearer ${accessToken}` } },
+        auth: { persistSession: false },
+      });
+      const { data: { user } } = await authClient.auth.getUser();
+      if (user) userId = user.id;
+    }
+  }
+
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
   const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
   const orderNumber = `PARV-${date}-${rand}`;
 
   const { data: order, error: orderError } = await client.from("orders").insert({
     order_number: orderNumber,
+    user_id: userId,
     email: email.trim().toLowerCase(),
     payment_method: paymentMethod,
     shipping_address: address,

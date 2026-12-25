@@ -127,7 +127,7 @@ export default function CheckoutPage() {
   if (!lines.length) return <main id="main" className="wrap inner-page"><div className="checkout-empty"><h1>Your bag is empty</h1><p>Add some mukhwas before checking out.</p><Link className="btn" href="/shop/">Shop mukhwas</Link></div></main>;
 
   return <main id="main" className="wrap inner-page">
-    <h1 className="page-heading">Checkout</h1>
+    <header className="page-heading"><h1>Checkout</h1></header>
     {error && <p className="auth-error" role="alert">{error}</p>}
     <form className="checkout-grid" onSubmit={handleSubmit}>
       <div className="checkout-form">

@@ -20,7 +20,7 @@ export default function AccountPage() {
 
   return <main id="main" className="wrap inner-page">
     <div className="auth-page">
-      <h1 className="page-heading">My Account</h1>
+      <header className="page-heading"><h1>My Account</h1></header>
 
       <div className="account-section">
         <h2 style={{ fontSize: 18, textTransform: "none" }}>Account details</h2>

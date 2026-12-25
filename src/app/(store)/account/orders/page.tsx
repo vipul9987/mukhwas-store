@@ -31,7 +31,7 @@ export default function OrdersPage() {
 
   return <main id="main" className="wrap inner-page">
     <div className="auth-page" style={{ maxWidth: 640 }}>
-      <h1 className="page-heading">Order History</h1>
+      <header className="page-heading"><h1>Order History</h1></header>
       <Link className="text-link" href="/account/" style={{ display: "inline-block", marginBottom: 16 }}>← Back to account</Link>
 
       {!orders.length
@@ -41,17 +41,19 @@ export default function OrdersPage() {
           </div>
         : <ul className="order-list">
             {orders.map(order => <li key={order.id} className="order-item">
-              <div>
-                <strong>{order.order_number}</strong>
-                <p className="order-meta">
-                  {new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
-                  {" · "}{order.payment_method === "cod" ? "COD" : "Paid online"}
-                </p>
-              </div>
-              <div style={{ textAlign: "right" }}>
-                <strong>{money(order.total)}</strong>
-                <p><span className="order-status" data-status={order.status}>{order.status}</span></p>
-              </div>
+              <Link href={`/account/orders/${order.id}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", textDecoration: "none", color: "inherit" }}>
+                <div>
+                  <strong>{order.order_number}</strong>
+                  <p className="order-meta">
+                    {new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                    {" · "}{order.payment_method === "cod" ? "COD" : "Paid online"}
+                  </p>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <strong>{money(order.total)}</strong>
+                  <p><span className="order-status" data-status={order.status}>{order.status}</span></p>
+                </div>
+              </Link>
             </li>)}
           </ul>}
     </div>

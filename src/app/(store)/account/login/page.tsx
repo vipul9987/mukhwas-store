@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return <main id="main" className="wrap inner-page">
     <div className="auth-page">
-      <h1 className="page-heading">{mode === "login" ? "Log in" : "Create account"}</h1>
+      <header className="page-heading"><h1>{mode === "login" ? "Log in" : "Create account"}</h1></header>
       {error && <p className="auth-error" role="alert">{error}</p>}
       <form className="auth-form" onSubmit={handleSubmit}>
         {mode === "signup" && <div className="auth-field">
@@ -56,6 +56,9 @@ export default function LoginPage() {
         <button className="btn" type="submit" disabled={loading}>
           {loading ? "Please wait..." : mode === "login" ? "Log in" : "Create account"}
         </button>
+        {mode === "login" && <p style={{ textAlign: "right", marginTop: 4 }}>
+          <Link className="text-link" href="/account/reset-password/" style={{ fontSize: 14 }}>Forgot your password?</Link>
+        </p>}
       </form>
       <div className="auth-toggle">
         {mode === "login"
