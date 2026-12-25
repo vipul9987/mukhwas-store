@@ -25,14 +25,13 @@ export function CategoryCarousel({ categories }: { categories: CategorySlide[] }
     <div className="cat-carousel" ref={rail}>
       {categories.map(cat => (
         <Link key={cat.id} className="cat-slide" href={cat.href}>
-          <div className="cat-slide-img" style={{ backgroundColor: cat.color }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cat.image} alt={cat.name} loading="lazy" />
+          <div className="cat-slide-card">
+            <div className="cat-slide-img" style={{ backgroundColor: cat.color }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cat.image} alt={cat.name} loading="lazy" />
+            </div>
           </div>
-          <div className="cat-slide-foot">
-            <span>{cat.name}</span>
-            <span className="cat-arrow" aria-hidden="true">→</span>
-          </div>
+          <span className="cat-slide-name">{cat.name}</span>
         </Link>
       ))}
     </div>

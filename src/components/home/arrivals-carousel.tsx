@@ -8,31 +8,42 @@ import { money } from "@/lib/utils/money";
 import type { Product } from "@/types/catalog";
 
 function ArrivalCard({ product }: { product: Product }) {
-  const [selected, select] = useState(product.variants.find(v => v.available)?.id ?? product.variants[0]?.id);
+  const firstAvailable = product.variants.find(v => v.available)?.id ?? product.variants[0]?.id;
+  const [selected, select] = useState(firstAvailable);
   const variant = product.variants.find(v => v.id === selected);
   const add = useAddToCart();
+  const [added, setAdded] = useState(false);
 
-  return <article className="arrival-card">
-    <Link href={productPath(product)} className="arrival-card-img" style={{ backgroundColor: product.color }}>
+  function handleAdd() {
+    if (!variant?.available) return;
+    add(variant.id, 1);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1200);
+  }
+
+  return <article className="qs-card">
+    <Link href={productPath(product)} className="qs-card-img">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={product.photos?.[0]?.src ?? ""} alt={product.name} loading="lazy" />
     </Link>
-    <div className="arrival-card-body">
+    <div className="qs-card-body">
       <h3><Link href={productPath(product)}>{product.name}</Link></h3>
-      {variant && <div className="arrival-card-price">
-        <strong>{money(variant.price)}</strong>
-        {variant.mrp > variant.price && <s>{money(variant.mrp)}</s>}
-        <span className="arrival-card-size">
-          {product.variants.length > 1
-            ? <select aria-label={`Size for ${product.name}`} value={selected} onChange={e => select(e.target.value)}>
-                {product.variants.map(v => <option key={v.id} value={v.id}>{v.label}{v.available ? "" : " · Sold out"}</option>)}
-              </select>
-            : variant.label}
-        </span>
-      </div>}
-      {variant && <button className="btn arrival-btn" disabled={!variant.available} onClick={() => add(variant.id, 1)}>
-        {variant.available ? "+ Add to bag" : "Sold out"}
-      </button>}
+      {product.variants.length > 1
+        ? <div className="qs-sizes">
+            {product.variants.map(v => (
+              <button key={v.id} className={`qs-pill${v.id === selected ? " active" : ""}`}
+                disabled={!v.available} onClick={() => select(v.id)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+        : variant && <span className="qs-single-size">{variant.label}</span>}
+      <div className="qs-purchase">
+        {variant && <strong className="qs-price">{money(variant.price)}</strong>}
+        {variant && <button className="qs-atb" disabled={!variant.available} onClick={handleAdd}>
+          {added ? "Added!" : variant.available ? "Add to bag +" : "Sold out"}
+        </button>}
+      </div>
     </div>
   </article>;
 }
