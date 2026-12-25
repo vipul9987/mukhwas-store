@@ -300,7 +300,14 @@
       ]
     }
   ],
-  "reviews": [],
+  "reviews": [
+    { "quote": "Shahi Gulab is my absolute favourite — the rose flavour is so authentic. I keep a jar on my dining table and everyone asks about it!", "author": "Priya S., Mumbai" },
+    { "quote": "Tried Jodhpuri Mukhwas and it reminded me of my grandmother's recipe. Perfect blend of spices. Will definitely reorder.", "author": "Rahul M., Jaipur" },
+    { "quote": "Bought the combo pack as a Diwali gift. The packaging is beautiful and the taste is premium. Everyone loved it!", "author": "Ananya K., Delhi" },
+    { "quote": "Dilkhus Mukhwas has the perfect balance of sweet and tangy. I carry a small pouch everywhere — it's become my after-meal ritual.", "author": "Sneha P., Bangalore" },
+    { "quote": "Fresh, crunchy, and so flavourful. Parv mukhwas is way better than anything I've found in stores. The quality really shows.", "author": "Amit D., Ahmedabad" },
+    { "quote": "My kids love Podina Vati! It's a healthier alternative to candy and they actually enjoy it. Win-win for this mom.", "author": "Kavita R., Pune" }
+  ],
   "social": {
     "href": "https://instagram.com/parvmukhwas",
     "images": []

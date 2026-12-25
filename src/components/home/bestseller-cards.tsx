@@ -7,7 +7,7 @@ import { useAddToCart } from "@/hooks/use-cart";
 import { money } from "@/lib/utils/money";
 import type { Product } from "@/types/catalog";
 
-function BotanicalCard({ product, backdrop }: { product: Product; backdrop: string }) {
+function BotanicalCard({ product, backdrop, shade }: { product: Product; backdrop: string; shade?: string }) {
   const firstAvailable = product.variants.find(v => v.available)?.id ?? product.variants[0]?.id;
   const [selected, select] = useState(firstAvailable);
   const variant = product.variants.find(v => v.id === selected);
@@ -22,8 +22,8 @@ function BotanicalCard({ product, backdrop }: { product: Product; backdrop: stri
     setTimeout(() => setAdded(false), 1200);
   }
 
-  return <article className="bot-card">
-    <Link href={productPath(product)} className="bot-card-photo">
+  return <article className="bot-card" style={shade ? { '--bot-shade': shade } as React.CSSProperties : undefined}>
+    <Link href={productPath(product)} className="bot-card-photo" style={shade ? { backgroundColor: shade } : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={backdrop} alt={product.name} loading="lazy" />
     </Link>
@@ -47,8 +47,8 @@ function BotanicalCard({ product, backdrop }: { product: Product; backdrop: stri
   </article>;
 }
 
-export function BestsellerCards({ products, backdrops }: { products: Product[]; backdrops: Record<string, string> }) {
+export function BestsellerCards({ products, backdrops, shades }: { products: Product[]; backdrops: Record<string, string>; shades?: Record<string, string> }) {
   return <div className="bot-grid">
-    {products.map(p => <BotanicalCard key={p.id} product={p} backdrop={backdrops[p.id] ?? p.photos?.[0]?.src ?? ""} />)}
+    {products.map(p => <BotanicalCard key={p.id} product={p} backdrop={backdrops[p.id] ?? p.photos?.[0]?.src ?? ""} shade={shades?.[p.id]} />)}
   </div>;
 }

@@ -35,7 +35,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         <img src={slide.image} alt="" fetchPriority="high" />
       </picture>
       <div className="hero-carousel-overlay">
-        <div className="wrap hero-carousel-content">
+        <div className="hero-carousel-content">
           <h1>{slide.title}</h1>
           <p>{slide.body}</p>
           <a className="btn" href={slide.href}>{slide.cta} <span aria-hidden="true">↗</span></a>
@@ -43,8 +43,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       </div>
     </div>
     {count > 1 && <>
-      <button className="hero-arrow hero-arrow--prev" aria-label="Previous slide" onClick={() => goTo(active - 1)}>‹</button>
-      <button className="hero-arrow hero-arrow--next" aria-label="Next slide" onClick={() => goTo(active + 1)}>›</button>
+      <button className="hero-arrow hero-arrow--prev" aria-label="Previous slide" onClick={() => goTo(active - 1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button className="hero-arrow hero-arrow--next" aria-label="Next slide" onClick={() => goTo(active + 1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
       <div className="hero-dots">
         {slides.map((_, i) => <button key={i} className={`hero-dot${i === active ? " active" : ""}`} aria-label={`Slide ${i + 1}`} onClick={() => goTo(i)} />)}
       </div>

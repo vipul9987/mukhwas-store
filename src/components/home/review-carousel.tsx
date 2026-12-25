@@ -28,8 +28,8 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       ))}
     </div>
     <div className="review-nav">
-      <button className="carousel-arrow" aria-label="Previous reviews" onClick={() => scroll(-1)}>‹</button>
-      <button className="carousel-arrow" aria-label="Next reviews" onClick={() => scroll(1)}>›</button>
+      <button className="carousel-arrow" aria-label="Previous reviews" onClick={() => scroll(-1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button className="carousel-arrow" aria-label="Next reviews" onClick={() => scroll(1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
     </div>
   </div>;
 }

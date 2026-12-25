@@ -6,15 +6,30 @@ import { ArrivalsCarousel } from "./arrivals-carousel";
 import { BestsellerCards } from "./bestseller-cards";
 import { ReviewCarousel } from "./review-carousel";
 import { FaqAccordion } from "./faq-accordion";
+import { ReelsSection } from "./reels-section";
 import { Newsletter } from "./newsletter";
 
 const heroSlides = [
   {
-    image: "/banners/mumbaiya-home-hero.webp",
-    title: "A little crunch.\nA lasting ritual.",
-    body: "Explore familiar flavours and fresh takes on the Indian after-meal tradition.",
-    cta: "Shop mukhwas",
-    href: "/shop/",
+    image: "/banners/shahi-gulab-hero.webp",
+    title: "Shahi Gulab\nMukhwas",
+    body: "A fragrant pink mukhwas with rose petals and fennel seeds. Sweet, floral, refreshing.",
+    cta: "Shop Shahi Gulab",
+    href: "/products/shahi-gulab-mukhwas/",
+  },
+  {
+    image: "/banners/jodhpuri-hero.webp",
+    title: "Jodhpuri\nMukhwas",
+    body: "A robust Rajasthani-style blend of whole spices, seeds, and aromatic herbs.",
+    cta: "Shop Jodhpuri",
+    href: "/products/jodhpuri-mukhwas/",
+  },
+  {
+    image: "/banners/mumbaiya-hero.webp",
+    title: "Mumbaiya\nMukhwas",
+    body: "A colourful mix of sweet and savoury seeds inspired by the streets of Mumbai.",
+    cta: "Shop Mumbaiya",
+    href: "/products/mumbaiya-mukhwas/",
   },
 ];
 
@@ -28,9 +43,23 @@ const shopCategories = [
 const newArrivalIds = ["rasili-supari", "dilkhus-mukhwas", "podina-vati", "nimbu-vati"];
 
 const bestsellerBackdrops: Record<string, string> = {
-  "shahi-gulab-mukhwas": "/products/shahi-gulab-mukhwas/bottle-and-rose.webp",
-  "jodhpuri-mukhwas": "/products/jodhpuri-mukhwas/bottle-back.webp",
+  "shahi-gulab-mukhwas": "/products/shahi-gulab-mukhwas/bestseller-card.webp",
+  "jodhpuri-mukhwas": "/products/jodhpuri-mukhwas/bestseller-card.webp",
 };
+
+const bestsellerShades: Record<string, string> = {
+  "shahi-gulab-mukhwas": "#FCE0E6",
+  "jodhpuri-mukhwas": "#F2E2CB",
+};
+
+const customerReels = [
+  { id: "reel-1", thumbnail: "/products/shahi-gulab-mukhwas/bottle-front.webp", title: "Shahi Gulab unboxing", href: "https://instagram.com/parvmukhwas" },
+  { id: "reel-2", thumbnail: "/products/jodhpuri-mukhwas/bottle-front.webp", title: "Jodhpuri taste test", href: "https://instagram.com/parvmukhwas" },
+  { id: "reel-3", thumbnail: "/products/dilkhus-mukhwas/bottle-front.webp", title: "Dilkhus Mukhwas review", href: "https://instagram.com/parvmukhwas" },
+  { id: "reel-4", thumbnail: "/products/mumbaiya-mukhwas/bottle-front.webp", title: "Mumbaiya Mukhwas ASMR", href: "https://instagram.com/parvmukhwas" },
+  { id: "reel-5", thumbnail: "/products/rasili-supari/bottle-front.webp", title: "Rasili Supari first bite", href: "https://instagram.com/parvmukhwas" },
+  { id: "reel-6", thumbnail: "/products/podina-vati/bottle-front.webp", title: "Podina Vati fresh crunch", href: "https://instagram.com/parvmukhwas" },
+];
 
 const faqItems = [
   {
@@ -63,14 +92,27 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
       {/* 2. Hero Carousel */}
       <HeroCarousel slides={heroSlides} />
 
-      {/* 3. Delivery Strip */}
+      {/* 3. Delivery Strip — marquee */}
       <div className="delivery-strip">
-        <div className="wrap delivery-strip-inner">
-          <span>Free shipping above ₹499</span>
-          <span className="delivery-sep" aria-hidden="true">+</span>
-          <span>Dispatch in 1–2 business days</span>
-          <span className="delivery-sep" aria-hidden="true">+</span>
-          <span>India-wide delivery</span>
+        <div className="delivery-marquee">
+          <div className="delivery-marquee-track">
+            {[...Array(2)].map((_, i) => <div key={i} className="delivery-marquee-set" aria-hidden={i > 0}>
+              <span>Free shipping above ₹499</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+              <span>Dispatch in 1–2 business days</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+              <span>India-wide delivery</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+              <span>100% vegetarian</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+              <span>No artificial colours</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+              <span>Freshly packed to order</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+              <span>Easy returns within 7 days</span>
+              <span className="delivery-sep" aria-hidden="true">✦</span>
+            </div>)}
+          </div>
         </div>
       </div>
 
@@ -90,8 +132,8 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
       <section className="hp-section wrap">
         <div className="combos-banner">
           <div className="combos-banner-copy">
-            <h2>Mukhwas combos</h2>
-            <p>Try Shahi Gulab, Dilkhus and Mumbaiya together.</p>
+            <h2><span>Save more, taste more</span>Mukhwas Combos</h2>
+            <p>Get Shahi Gulab, Dilkhus &amp; Mumbaiya together at a special combo price. The perfect way to explore our range.</p>
             <Link className="combos-banner-cta" href="/collections/combos/">Shop combos <span aria-hidden="true">→</span></Link>
           </div>
           <div className="combos-banner-bottles">
@@ -106,7 +148,7 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
       {/* 7. Our Bestsellers */}
       {bestsellers.length > 0 && <section className="hp-section wrap" aria-labelledby="best-title">
         <h2 id="best-title" className="hp-heading">Our Bestsellers</h2>
-        <BestsellerCards products={bestsellers} backdrops={bestsellerBackdrops} />
+        <BestsellerCards products={bestsellers} backdrops={bestsellerBackdrops} shades={bestsellerShades} />
         <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
           <Link className="text-link" href="/shop/">View all products <span aria-hidden="true">→</span></Link>
         </div>
@@ -130,7 +172,12 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
         <FaqAccordion items={faqItems} />
       </section>
 
-      {/* 10. Customer Reels — hidden until real videos are available */}
+      {/* 10. Customer Reels */}
+      <section className="hp-section wrap" aria-labelledby="reels-title">
+        <h2 id="reels-title" className="hp-heading">Follow Us on Instagram</h2>
+        <p className="reels-subtitle">Watch our latest reels and customer stories</p>
+        <ReelsSection reels={customerReels} />
+      </section>
     </main>
 
     {/* 11. Newsletter */}
