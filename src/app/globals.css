@@ -102,8 +102,8 @@ p { margin: 0; }
 .arrivals-rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 0; }
 .arrivals-rail::-webkit-scrollbar { display: none; }
 .qs-card { flex: 0 0 calc((100% - 16px) / 2); scroll-snap-align: start; background: var(--light); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 6%, transparent); display: flex; flex-direction: column; }
-.qs-card-img { display: grid; place-items: center; aspect-ratio: 1; background: var(--cream); border-radius: 14px 14px 0 0; padding: 20px; }
-.qs-card-img img { max-width: 65%; max-height: 85%; object-fit: contain; }
+.qs-card-img { display: grid; place-items: center; aspect-ratio: 1; background: var(--cream); border-radius: 14px 14px 0 0; padding: 12px; }
+.qs-card-img img { max-width: 90%; max-height: 95%; object-fit: contain; }
 .qs-card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .qs-card-body h3 { font-size: 15px; letter-spacing: -.01em; line-height: 1.25; }
 .qs-sizes { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -129,22 +129,23 @@ p { margin: 0; }
 .combos-banner-bottles { display: flex; gap: 12px; align-items: center; justify-content: center; }
 .combos-banner-bottles img { height: 120px; object-fit: contain; border-radius: 8px; }
 
-/* Botanical bestseller cards — full-bleed photo, info below */
+/* Botanical bestseller cards — horizontal: photo left, info right */
 .bot-grid { display: grid; gap: 20px; }
-.bot-card { background: var(--light); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px color-mix(in srgb, var(--ink) 6%, transparent); }
+.bot-card { display: grid; grid-template-columns: 1fr; background: var(--light); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px color-mix(in srgb, var(--ink) 6%, transparent); }
 .bot-card-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
 .bot-card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .bot-card:hover .bot-card-photo img { transform: scale(1.03); }
-.bot-card-info { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-.bot-card-info h3 { font-size: 20px; letter-spacing: -.02em; }
-.bot-taste { font-size: 13px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
-.bot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 4px; }
-.bot-pricing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.bot-pricing strong { font-size: 22px; }
+.bot-card-info { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.bot-card-info h3 { font-size: 22px; letter-spacing: -.02em; }
+.bot-taste { font-size: 13px; color: color-mix(in srgb, var(--ink) 55%, transparent); font-style: italic; }
+.bot-desc { font-size: 13px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 65%, transparent); margin-top: 2px; }
+.bot-pricing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 6px; }
+.bot-pricing strong { font-size: 24px; }
 .bot-mrp { font-size: 12px; color: color-mix(in srgb, var(--ink) 50%, transparent); }
-.bot-sizes { display: flex; gap: 6px; flex-wrap: wrap; }
-.bot-atb { width: 100%; margin-top: 8px; border-radius: 8px; font-size: 14px; background: var(--green); }
-.bot-atb:not(:disabled):hover { background: color-mix(in srgb, var(--green) 85%, var(--ink)); }
+.bot-size-row { margin-top: 4px; }
+.bot-select { padding: 4px 8px; border: 1px solid var(--line); background: var(--light); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 34px; }
+.bot-atb { width: 100%; margin-top: 10px; border-radius: 8px; font-size: 14px; background: var(--red); }
+.bot-atb:not(:disabled):hover { background: color-mix(in srgb, var(--red) 85%, var(--ink)); }
 
 /* Reviews section */
 .reviews-section { padding-block: var(--section); background: color-mix(in srgb, var(--green) 6%, var(--cream)); }
@@ -263,6 +264,9 @@ p { margin: 0; }
   .combos-banner { grid-template-columns: 1fr 1fr; padding: 36px 40px; }
   .combos-banner-bottles img { height: 160px; }
   .bot-grid { grid-template-columns: 1fr 1fr; }
+  .bot-card { grid-template-columns: 1fr 1fr; }
+  .bot-card-photo { aspect-ratio: auto; min-height: 280px; }
+  .bot-card-info { padding: 24px; }
   .bot-card-info h3 { font-size: 24px; }
   .category-grid, .collections, .social-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }

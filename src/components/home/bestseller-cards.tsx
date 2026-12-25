@@ -30,22 +30,18 @@ function BotanicalCard({ product, backdrop }: { product: Product; backdrop: stri
     <div className="bot-card-info">
       <h3><Link href={productPath(product)}>{product.name}</Link></h3>
       {product.taste && <p className="bot-taste">{product.taste}</p>}
-      <div className="bot-row">
-        {variant && <div className="bot-pricing">
-          <strong>{money(variant.price)}</strong>
-          {discount > 0 && <span className="bot-mrp">MRP {money(variant.mrp)} · Save {discount}%</span>}
-        </div>}
-        <div className="bot-sizes">
-          {product.variants.map(v => (
-            <button key={v.id} className={`qs-pill${v.id === selected ? " active" : ""}`}
-              disabled={!v.available} onClick={() => select(v.id)}>
-              {v.label}
-            </button>
-          ))}
-        </div>
+      {product.description && <p className="bot-desc">{product.description.slice(0, 90)}{product.description.length > 90 ? "..." : ""}</p>}
+      {variant && <div className="bot-pricing">
+        <strong>{money(variant.price)}</strong>
+        {discount > 0 && <span className="bot-mrp">MRP {money(variant.mrp)} · Save {discount}%</span>}
+      </div>}
+      <div className="bot-size-row">
+        <select className="bot-select" aria-label={`Size for ${product.name}`} value={selected} onChange={e => select(e.target.value)}>
+          {product.variants.map(v => <option key={v.id} value={v.id}>{v.label}{v.available ? "" : " · Sold out"}</option>)}
+        </select>
       </div>
       {variant && <button className="btn bot-atb" disabled={!variant.available} onClick={handleAdd}>
-        {added ? "Added!" : variant.available ? "Add to bag +" : "Sold out"}
+        {added ? "Added!" : variant.available ? "+ Add to bag" : "Sold out"}
       </button>}
     </div>
   </article>;
