@@ -39,7 +39,8 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={productPath(product)} tabIndex={-1} aria-hidden="true"><Media src={product.photos?.[0]?.src ?? product.image} alt={product.photos?.[0]?.alt ?? product.name} color={product.color} /></Link>
     <div className="product-body">
       <h3><Link href={productPath(product)}>{product.name}</Link></h3>
-      {variant && <PriceDisplay {...variant} />}
+      {product.taste && <p className="product-taste">{product.taste}</p>}
+      {variant && <><PriceDisplay {...variant} />{product.variants.length > 1 && <span className="price-size">for {variant.label}</span>}</>}
       {product.rating && <RatingDisplay {...product.rating} />}
       {variant && <div className="variant">
         {product.variants.length > 1

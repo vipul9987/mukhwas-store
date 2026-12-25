@@ -15,6 +15,7 @@ export type Product = {
   category: string;
   color: string;
   image?: string;
+  taste?: string;
   rating?: { value: number; count: number };
   variants: Variant[];
 };

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Product } from "@/types/catalog";
 
 export type Query = Record<string, string | string[] | undefined>;
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 24;
 export const sortOptions = [["featured", "Featured"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"], ["name", "Name: A to Z"]] as const;
 
 function price(product: Product) {

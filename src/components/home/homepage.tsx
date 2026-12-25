@@ -13,17 +13,8 @@ function CategoryCard({ category }: { category: Category }) {
   </Link>;
 }
 
-function PromotionalBanner({ campaign }: { campaign: StoreContent["campaign"] }) {
-  return <section className="campaign" aria-labelledby="campaign-title">
-    <div className="campaign-copy"><h2 id="campaign-title">{campaign.title}</h2><p>{campaign.copy}</p>
-      <a className="btn" href="#combos">Explore gift sets <span aria-hidden="true">↗</span></a>
-    </div>
-    <Media src={campaign.image} alt="Mukhwas gifting collection" color="var(--green-tint)" />
-  </section>;
-}
-
 export function Homepage({ content, preview }: { content: StoreContent; preview: boolean }) {
-  const { brand, hero, categories, products, reviews, social, campaign } = content;
+  const { brand, hero, categories, products, reviews, social } = content;
   const combos = products.filter(product => product.category === "combos");
   const singles = products.filter(product => product.category !== "combos");
 
@@ -49,29 +40,13 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
       </section>}
 
       {singles.length > 0 && <section className="section wrap" id="best-sellers" aria-labelledby="best-title">
-        <h2 id="best-title">Bestselling mukhwas</h2><ProductGrid products={singles} />
+        <h2 id="best-title">Bestselling mukhwas</h2><ProductGrid products={singles.slice(0, 6)} />
+        <Link className="text-link" href="/shop/" style={{ marginTop: "1.5rem", display: "inline-block" }}>View all products <span aria-hidden="true">→</span></Link>
       </section>}
-
-      <section className="section collection-section" id="collections">
-        <div className="wrap"><h2>Featured collections</h2>
-          <div className="collections">{categories.map(category => <article key={category.id} id={`collection-${category.id}`} style={{ backgroundColor: category.color }}>
-              <h3>{category.name}</h3>
-              <Link className="text-link" href={collectionPath(category)}>Explore collection <span aria-hidden="true">↗</span></Link>
-            </article>)}</div>
-        </div>
-      </section>
 
       {combos.length > 0 && <section className="section wrap" id="combos">
         <h2>Combos worth sharing</h2><ProductCarousel products={combos} label="Mukhwas combos" />
       </section>}
-
-      <section className="benefits" id="our-story" aria-labelledby="story-title">
-        <div className="wrap"><h2 id="story-title">Made for the after-meal moment</h2>
-          <ul><li>Traditional flavour pairings</li><li>Pack sizes for every table</li><li>Easy-to-share tasting sets</li></ul>
-        </div>
-      </section>
-
-      <div className="section wrap"><PromotionalBanner campaign={campaign} /></div>
 
       {(reviews.length > 0 || preview) && <section className="section wrap"><h2>From our customers</h2>
         {reviews.length ? <TestimonialSlider reviews={reviews} />

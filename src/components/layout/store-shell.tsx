@@ -10,7 +10,7 @@ import { SearchBar } from "./search-bar";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import type { Product } from "@/types/catalog";
 
-const links = [["Shop", "/shop/"], ["Collections", "/#collections"], ["Combos & Gifts", "/#combos"], ["Our Story", "/about-us/"], ["Blog", "/blog/"], ["Account", "/account/"]];
+const links = [["Shop", "/shop/"], ["Collections", "/#collections"], ["Combos & Gifts", "/#combos"], ["Our Story", "/about-us/"], ["Account", "/account/"]];
 type Panel = "bag" | "search" | "menu";
 
 export function StoreShell({ brand, announcement, products, children }: { brand: string; announcement: string; products: Product[]; children: ReactNode }) {
