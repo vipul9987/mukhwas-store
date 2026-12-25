@@ -1,22 +1,69 @@
 import Link from "next/link";
-import { collectionPath } from "@/lib/utils/routes";
-import type { Category, StoreContent } from "@/types/catalog";
+import type { Product, StoreContent } from "@/types/catalog";
 import { Media } from "@/components/ui/media";
-import { ProductGrid, ProductCarousel } from "@/components/products/product-lists";
+import { ProductCard } from "@/components/products/product-card";
+import { ProductCarousel } from "@/components/products/product-lists";
 import { Newsletter } from "./newsletter";
 import { TestimonialSlider } from "./testimonial-slider";
 
-function CategoryCard({ category }: { category: Category }) {
-  return <Link className="category-card" href={collectionPath(category)}>
-    <Media kind="category" src={category.image} alt="" color={category.color} />
-    <span>{category.name} <span aria-hidden="true">↗</span></span>
-  </Link>;
+const homepageCategories = [
+  {
+    id: "natural-mukhwas",
+    title: "Natural Mukhwas",
+    description: "Traditional seed blends roasted and crafted with whole spices — earthy, crunchy, and naturally digestive.",
+    color: "#F2E2CB",
+    shopLink: "/shop/?collection=mukhwas",
+    productIds: ["jodhpuri-mukhwas", "digestive-mukhwas", "gujarati-mukhwas"],
+  },
+  {
+    id: "mouth-fresheners",
+    title: "Mouth Fresheners",
+    description: "Colourful, sweet, and refreshing mukhwas blends — the perfect end to every meal.",
+    color: "#FCE9E5",
+    shopLink: "/shop/?collection=mukhwas",
+    productIds: ["dilkhus-mukhwas", "mumbaiya-mukhwas", "shahi-gulab-mukhwas"],
+  },
+  {
+    id: "after-meal-digestives",
+    title: "After-Meal Digestives",
+    description: "Tangy goli and vati tablets made with real spices — cumin, pomegranate, mint, lemon, and hing for natural digestion.",
+    color: "#D0E2D0",
+    shopLink: "/shop/?collection=goli",
+    productIds: ["hing-peda", "anar-dana-goli", "jeera-goli", "nimbu-vati", "podina-vati"],
+  },
+  {
+    id: "supari-mukhwas",
+    title: "Supari Mukhwas",
+    description: "Classic supari varieties with a refreshing, naturally sweet bite — a timeless after-meal tradition.",
+    color: "#F2DDD0",
+    shopLink: "/shop/?collection=supari",
+    productIds: ["khajur-supari", "rasili-supari"],
+  },
+];
+
+function CategoryShowcase({ cat, products }: { cat: typeof homepageCategories[number]; products: Product[] }) {
+  const items = cat.productIds.map(id => products.find(p => p.id === id)).filter((p): p is Product => !!p);
+  if (!items.length) return null;
+
+  return <section className="category-showcase" style={{ "--cat-color": cat.color } as React.CSSProperties}>
+    <div className="wrap">
+      <div className="category-showcase-head">
+        <div>
+          <h2>{cat.title}</h2>
+          <p className="category-showcase-desc">{cat.description}</p>
+        </div>
+        <Link className="category-showcase-link" href={cat.shopLink}>Explore collection <span aria-hidden="true">→</span></Link>
+      </div>
+      <div className={`category-showcase-grid${items.length === 2 ? " two-col" : items.length >= 5 ? " five-col" : ""}`}>
+        {items.map(product => <ProductCard key={product.id} product={product} />)}
+      </div>
+    </div>
+  </section>;
 }
 
 export function Homepage({ content, preview }: { content: StoreContent; preview: boolean }) {
-  const { brand, hero, categories, products, reviews, social } = content;
+  const { brand, hero, products, reviews, social } = content;
   const combos = products.filter(product => product.category === "combos");
-  const singles = products.filter(product => product.category !== "combos");
 
   return <>
     <main id="main">
@@ -34,15 +81,7 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
         </div></div>
       </section>
 
-      {categories.length > 0 && <section className="section wrap" aria-labelledby="categories-title">
-        <h2 id="categories-title">Shop by category</h2>
-        <div className="category-grid">{categories.map(category => <CategoryCard key={category.id} category={category} />)}</div>
-      </section>}
-
-      {singles.length > 0 && <section className="section wrap" id="best-sellers" aria-labelledby="best-title">
-        <h2 id="best-title">Bestselling mukhwas</h2><ProductGrid products={singles.slice(0, 6)} />
-        <Link className="text-link" href="/shop/" style={{ marginTop: "1.5rem", display: "inline-block" }}>View all products <span aria-hidden="true">→</span></Link>
-      </section>}
+      {homepageCategories.map(cat => <CategoryShowcase key={cat.id} cat={cat} products={products} />)}
 
       {combos.length > 0 && <section className="section wrap" id="combos">
         <h2>Combos worth sharing</h2><ProductCarousel products={combos} label="Mukhwas combos" />
