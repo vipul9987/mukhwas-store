@@ -8,25 +8,25 @@
   },
   "categories": [
     {
-      "id": "heritage",
-      "name": "Heritage Blends",
+      "id": "mukhwas",
+      "name": "Mukhwas",
       "color": "#F2E2CB",
-      "introduction": "Explore blends inspired by familiar after-meal flavours.",
-      "description": "Browse the heritage collection by pack size and availability."
+      "introduction": "Explore our signature mukhwas blends — crafted for the after-meal moment.",
+      "description": "Browse all mukhwas varieties by flavour and pack size."
     },
     {
-      "id": "seeds",
-      "name": "Roasted Seeds",
+      "id": "goli",
+      "name": "Goli & Vati",
       "color": "#D0E2D0",
-      "introduction": "Discover roasted seed blends for the end of a meal.",
-      "description": "Compare toasted seed blends and fennel in the available pack sizes."
+      "introduction": "Discover refreshing goli and vati tablets — digestive, tangy, and full of flavour.",
+      "description": "Compare our digestive goli and vati range."
     },
     {
-      "id": "sweet",
-      "name": "Sweet & Tangy",
+      "id": "supari",
+      "name": "Supari",
       "color": "#FCE9E5",
-      "introduction": "Explore the brighter side of the range with tangy bites.",
-      "description": "Browse sweet and tangy options to share or add to a tasting set."
+      "introduction": "Classic supari varieties for a refreshing after-meal bite.",
+      "description": "Browse our supari collection."
     },
     {
       "id": "combos",
@@ -41,119 +41,264 @@
       "id": "shahi-gulab-mukhwas",
       "name": "Shahi Gulab Mukhwas",
       "slug": "shahi-gulab-mukhwas",
-      "category": "heritage",
+      "category": "mukhwas",
       "color": "#FCE9E5",
       "description": "A fragrant heritage blend of rose petals, fennel seeds, and aromatic spices. Perfect as an after-meal palate cleanser or a luxurious everyday ritual.",
-      "ingredients": ["Rose Petals", "Fennel Seeds", "Sugar-Coated Saunf", "Coconut Flakes", "Cardamom", "Mishri"],
+      "ingredients": ["Fennel Seeds", "Dry Dates", "Menthol", "Sugar Candy", "Coriander", "Artificial Flavour", "Natural Food Colour"],
       "rating": { "value": 4.7, "count": 128 },
       "photos": [
         { "src": "/products/shahi-gulab-mukhwas/bottle-front.webp", "alt": "Parv Shahi Gulab Mukhwas bottle, front label" },
+        { "src": "/products/shahi-gulab-mukhwas/bottle-back.webp", "alt": "Shahi Gulab Mukhwas bottle, back label with ingredients" },
         { "src": "/products/shahi-gulab-mukhwas/bottle-and-rose.webp", "alt": "Shahi Gulab Mukhwas bottle with a brass bowl and red rose" },
         { "src": "/products/shahi-gulab-mukhwas/bottle-and-bowls.webp", "alt": "Shahi Gulab Mukhwas bottle surrounded by bowls and rose petals" },
         { "src": "/products/shahi-gulab-mukhwas/kitchen-serving.webp", "alt": "Shahi Gulab Mukhwas bottle and serving bowl on a kitchen table" },
         { "src": "/products/shahi-gulab-mukhwas/bottle-white-background.webp", "alt": "Shahi Gulab Mukhwas bottle on a white background" },
-        { "src": "/products/shahi-gulab-mukhwas/bottle-and-glass-bowl.webp", "alt": "Shahi Gulab Mukhwas bottle beside a glass serving bowl" },
-        { "src": "/products/shahi-gulab-mukhwas/mukhwas-close-up.webp", "alt": "Close-up of Shahi Gulab Mukhwas in a glass bowl" }
+        { "src": "/products/shahi-gulab-mukhwas/bottle-and-glass-bowl.webp", "alt": "Shahi Gulab Mukhwas bottle beside a glass serving bowl" }
       ],
       "variants": [
-        { "id": "shahi-50", "label": "50 g", "price": 11900, "mrp": 14900, "available": true },
-        { "id": "shahi-100", "label": "100 g", "price": 19900, "mrp": 24900, "available": true },
-        { "id": "shahi-200", "label": "200 g", "price": 34900, "mrp": 44900, "available": true }
+        { "id": "shahi-50", "label": "50 g", "price": 4900, "mrp": 5500, "available": true },
+        { "id": "shahi-100", "label": "100 g", "price": 8000, "mrp": 9000, "available": true },
+        { "id": "shahi-150", "label": "150 g", "price": 8000, "mrp": 8000, "available": true }
       ]
     },
     {
       "id": "mumbaiya-mukhwas",
       "name": "Mumbaiya Mukhwas",
       "slug": "mumbaiya-mukhwas",
-      "category": "heritage",
+      "category": "mukhwas",
       "color": "#D0E2D0",
-      "description": "An iconic Mumbai-style mix of roasted seeds, dried fruits, and tangy spices. The perfect balance of crunch and zing.",
-      "ingredients": ["Sesame Seeds", "Flax Seeds", "Watermelon Seeds", "Dried Mango", "Peanuts", "Green Cardamom", "Salt"],
+      "description": "An iconic Mumbai-style refreshing mix of fennel, dry dates, menthol, sugar candy, and coriander. A colourful blend with the perfect balance of sweet and fresh.",
+      "ingredients": ["Fennel Seeds", "Dry Dates", "Menthol", "Sugar Candy", "Coriander Seeds", "Artificial Flavour", "Permitted Natural Food Colour"],
       "rating": { "value": 4.8, "count": 203 },
       "photos": [
-        { "src": "/products/mumbaiya-mukhwas/bottle-front.webp", "alt": "Parv Mumbaiya Mukhwas bottle on a stone stand, front label" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-front.webp", "alt": "Parv Mumbaiya Mukhwas bottle, front label" },
+        { "src": "/products/mumbaiya-mukhwas/bottle-back.webp", "alt": "Mumbaiya Mukhwas bottle, back label with ingredients" },
         { "src": "/products/mumbaiya-mukhwas/bottle-green-backdrop.webp", "alt": "Mumbaiya Mukhwas bottle against a green backdrop with a brass bowl" },
         { "src": "/products/mumbaiya-mukhwas/bottle-and-bowls.webp", "alt": "Mumbaiya Mukhwas bottle surrounded by bowls on a stone slab" },
         { "src": "/products/mumbaiya-mukhwas/bottle-with-flowers.webp", "alt": "Mumbaiya Mukhwas bottle with white flowers and a gold serving bowl" },
         { "src": "/products/mumbaiya-mukhwas/bottle-and-glass-bowl.webp", "alt": "Mumbaiya Mukhwas bottle beside a glass serving bowl" },
-        { "src": "/products/mumbaiya-mukhwas/bottle-and-wooden-bowl.webp", "alt": "Mumbaiya Mukhwas bottle on a marble stand beside a wooden bowl" },
-        { "src": "/products/mumbaiya-mukhwas/bottle-and-serving-spoon.webp", "alt": "Mumbaiya Mukhwas bottle with a ceramic bowl and a wooden serving spoon" }
+        { "src": "/products/mumbaiya-mukhwas/bottle-and-wooden-bowl.webp", "alt": "Mumbaiya Mukhwas bottle on a marble stand beside a wooden bowl" }
       ],
       "variants": [
-        { "id": "mum-50", "label": "50 g", "price": 10900, "mrp": 13900, "available": false },
-        { "id": "mum-100", "label": "100 g", "price": 17900, "mrp": 22900, "available": true },
-        { "id": "mum-200", "label": "200 g", "price": 32900, "mrp": 41900, "available": true }
+        { "id": "mum-50", "label": "50 g", "price": 4900, "mrp": 5500, "available": true },
+        { "id": "mum-100", "label": "100 g", "price": 8000, "mrp": 9000, "available": true },
+        { "id": "mum-150", "label": "150 g", "price": 8000, "mrp": 8000, "available": true }
       ]
     },
     {
-      "id": "fennel",
-      "name": "Roasted Fennel",
-      "category": "seeds",
-      "color": "#E9EDDF",
-      "description": "A fennel blend in two pack sizes.",
-      "ingredients": ["Roasted Fennel Seeds", "Rock Salt", "Ajwain"],
+      "id": "dilkhus-mukhwas",
+      "name": "Dilkhus Mukhwas",
+      "slug": "dilkhus-mukhwas",
+      "category": "mukhwas",
+      "color": "#F2DDD0",
+      "description": "A delightful colourful mix of fennel seeds, dhana dal, sugar, and aromatic flavours. Refreshing and digestive — a crowd favourite at every table.",
+      "ingredients": ["Fennel Seeds", "Dhana Dal", "Sugar", "Artificial Flavour"],
+      "rating": { "value": 4.6, "count": 95 },
+      "photos": [
+        { "src": "/products/dilkhus-mukhwas/bottle-front.webp", "alt": "Parv Dilkhus Mukhwas bottle, front label" },
+        { "src": "/products/dilkhus-mukhwas/bottle-back.webp", "alt": "Dilkhus Mukhwas bottle, back label with ingredients" }
+      ],
+      "variants": [
+        { "id": "dilkhus-50", "label": "50 g", "price": 4900, "mrp": 5500, "available": true },
+        { "id": "dilkhus-150", "label": "150 g", "price": 8000, "mrp": 8000, "available": true }
+      ]
+    },
+    {
+      "id": "jodhpuri-mukhwas",
+      "name": "Jodhpuri Mukhwas",
+      "slug": "jodhpuri-mukhwas",
+      "category": "mukhwas",
+      "color": "#F2E2CB",
+      "description": "A robust Rajasthani-style blend of whole spices, seeds, and aromatic herbs. Natural flavour with a refreshing and digestive kick.",
+      "ingredients": ["Fennel Seeds", "Coriander Seeds", "Sesame Seeds", "Ajwain", "Flax Seeds", "Dry Dates", "Star Anise"],
       "rating": { "value": 4.5, "count": 87 },
+      "photos": [
+        { "src": "/products/jodhpuri-mukhwas/bottle-front.webp", "alt": "Parv Jodhpuri Mukhwas bottle, front label" },
+        { "src": "/products/jodhpuri-mukhwas/bottle-back.webp", "alt": "Jodhpuri Mukhwas bottle, back label with ingredients" }
+      ],
       "variants": [
-        { "id": "fennel-100", "label": "100 g", "price": 14900, "mrp": 17900, "available": true },
-        { "id": "fennel-200", "label": "200 g", "price": 26900, "mrp": 31900, "available": true }
+        { "id": "jodhpuri-50", "label": "50 g", "price": 4900, "mrp": 5500, "available": true },
+        { "id": "jodhpuri-150", "label": "150 g", "price": 8000, "mrp": 8000, "available": true }
       ]
     },
     {
-      "id": "rose",
-      "name": "Rose & Fennel",
-      "category": "heritage",
-      "color": "#FCE9E5",
-      "description": "A rose and fennel blend in a 100 g pack.",
-      "ingredients": ["Rose Petals", "Fennel Seeds", "Cardamom", "Mishri"],
-      "rating": { "value": 4.6, "count": 65 },
-      "variants": [
-        { "id": "rose-100", "label": "100 g", "price": 17900, "mrp": 19900, "available": true }
-      ]
-    },
-    {
-      "id": "seed",
-      "name": "Toasted Seed Blend",
-      "category": "seeds",
-      "color": "#EDF2D9",
-      "description": "A toasted seed blend in a 100 g pack.",
-      "ingredients": ["Flax Seeds", "Sesame Seeds", "Watermelon Seeds", "Pumpkin Seeds", "Himalayan Pink Salt"],
-      "rating": { "value": 4.4, "count": 52 },
-      "variants": [
-        { "id": "seed-100", "label": "100 g", "price": 18900, "mrp": 21900, "available": true }
-      ]
-    },
-    {
-      "id": "tamarind",
-      "name": "Tangy Tamarind Bites",
-      "category": "sweet",
+      "id": "digestive-mukhwas",
+      "name": "Digestive Mukhwas",
+      "slug": "digestive-mukhwas",
+      "category": "mukhwas",
       "color": "#F8EDE4",
-      "description": "Tamarind bites in a 100 g pack.",
-      "ingredients": ["Tamarind Pulp", "Jaggery", "Cumin", "Black Salt", "Ginger Powder"],
-      "rating": { "value": 4.3, "count": 41 },
+      "description": "A traditional digestive blend of roasted seeds and spices. Light, crunchy, and naturally good for digestion after every meal.",
+      "ingredients": ["Roasted Fennel Seeds", "Ajwain", "Sesame Seeds", "Flax Seeds", "Rock Salt"],
+      "rating": { "value": 4.4, "count": 72 },
+      "photos": [
+        { "src": "/products/digestive-mukhwas/bottle-front.webp", "alt": "Parv Digestive Mukhwas bottle, front label" },
+        { "src": "/products/digestive-mukhwas/bottle-back.webp", "alt": "Digestive Mukhwas bottle, back label with ingredients" }
+      ],
       "variants": [
-        { "id": "tam-100", "label": "100 g", "price": 13900, "mrp": 15900, "available": true }
+        { "id": "digestive-50", "label": "50 g", "price": 3900, "mrp": 4500, "available": true },
+        { "id": "digestive-100", "label": "100 g", "price": 6000, "mrp": 7000, "available": true }
+      ]
+    },
+    {
+      "id": "gujarati-mukhwas",
+      "name": "Gujarati Mukhwas",
+      "slug": "gujarati-mukhwas",
+      "category": "mukhwas",
+      "color": "#D0E2D0",
+      "description": "A classic Gujarat-style mukhwas with roasted til, saunf, dill, sesame seeds, and a touch of edible salt. Refreshing and digestive.",
+      "ingredients": ["Roasted Til", "Saunf", "Dill", "Artificial Flavour", "Sesame Seeds", "Edible Salt"],
+      "rating": { "value": 4.6, "count": 68 },
+      "photos": [
+        { "src": "/products/gujarati-mukhwas/bottle-front.webp", "alt": "Parv Gujarati Mukhwas bottle, front label" },
+        { "src": "/products/gujarati-mukhwas/bottle-back.webp", "alt": "Gujarati Mukhwas bottle, back label with ingredients" }
+      ],
+      "variants": [
+        { "id": "gujarati-50", "label": "50 g", "price": 3900, "mrp": 4500, "available": true },
+        { "id": "gujarati-100", "label": "100 g", "price": 6000, "mrp": 7000, "available": true }
+      ]
+    },
+    {
+      "id": "jeera-goli",
+      "name": "Jeera Goli",
+      "slug": "jeera-goli",
+      "category": "goli",
+      "color": "#F2E2CB",
+      "description": "Tangy and digestive cumin tablets with a chatpata twist. Made with sugar, dry mango powder, cumin, black salt, and coriander. Chatpata swad, fresh ehsaas.",
+      "ingredients": ["Sugar", "Dry Mango Powder", "Cumin Whole", "Black Salt", "Peepal", "Coriander Powder", "Acidity Regulator"],
+      "rating": { "value": 4.5, "count": 56 },
+      "photos": [
+        { "src": "/products/jeera-goli/bottle-front.webp", "alt": "Parv Jeera Goli bottle, front label" },
+        { "src": "/products/jeera-goli/bottle-back.webp", "alt": "Jeera Goli bottle, back label with ingredients" }
+      ],
+      "variants": [
+        { "id": "jeera-goli-150", "label": "150 g", "price": 8000, "mrp": 8000, "available": true }
+      ]
+    },
+    {
+      "id": "anar-dana-goli",
+      "name": "Anar Dana Goli",
+      "slug": "anar-dana-goli",
+      "category": "goli",
+      "color": "#FCE9E5",
+      "description": "Tasty and digestive pomegranate seed tablets. Made with pomegranate powder, cumin seed powder, ginger, black pepper, and black salt.",
+      "ingredients": ["Pomegranate Powder", "Cumin Seed Powder", "Ginger", "Black Pepper", "Black Salt", "Sugar", "Amchur Salt"],
+      "rating": { "value": 4.3, "count": 42 },
+      "photos": [
+        { "src": "/products/anar-dana-goli/bottle-front.webp", "alt": "Parv Anar Dana Goli bottle, front label" },
+        { "src": "/products/anar-dana-goli/bottle-back.webp", "alt": "Anar Dana Goli bottle, back label with ingredients" }
+      ],
+      "variants": [
+        { "id": "anar-goli-150", "label": "150 g", "price": 10000, "mrp": 10000, "available": true }
+      ]
+    },
+    {
+      "id": "podina-vati",
+      "name": "Podina Vati",
+      "slug": "podina-vati",
+      "category": "goli",
+      "color": "#D0E2D0",
+      "description": "Refreshing mint tablets that aid digestion. Cool, minty, and naturally soothing — perfect after a heavy meal.",
+      "ingredients": ["Mint Extract", "Sugar", "Black Salt", "Ginger Powder", "Acidity Regulator"],
+      "rating": { "value": 4.4, "count": 38 },
+      "photos": [
+        { "src": "/products/podina-vati/bottle-front.webp", "alt": "Parv Podina Vati bottle, front label" }
+      ],
+      "variants": [
+        { "id": "podina-150", "label": "150 g", "price": 8000, "mrp": 8000, "available": true }
+      ]
+    },
+    {
+      "id": "nimbu-vati",
+      "name": "Nimbu Vati",
+      "slug": "nimbu-vati",
+      "category": "goli",
+      "color": "#F8EDE4",
+      "description": "Tangy lemon-flavoured digestive tablets. Refreshing, light, and perfect for settling the stomach after meals.",
+      "ingredients": ["Lemon Extract", "Sugar", "Black Salt", "Ginger Powder", "Citric Acid"],
+      "rating": { "value": 4.3, "count": 31 },
+      "photos": [
+        { "src": "/products/nimbu-vati/bottle-front.webp", "alt": "Parv Nimbu Vati bottle, front label" }
+      ],
+      "variants": [
+        { "id": "nimbu-150", "label": "150 g", "price": 8000, "mrp": 15000, "available": true }
+      ]
+    },
+    {
+      "id": "hing-peda",
+      "name": "Hing Peda",
+      "slug": "hing-peda",
+      "category": "goli",
+      "color": "#F2DDD0",
+      "description": "Traditional asafoetida digestive tablets. A powerful digestive aid made with hing, cumin seed powder, black pepper, and black salt.",
+      "ingredients": ["Hing", "Cumin Seed Powder", "Black Pepper", "Black Salt", "Pomegranate Powder", "Sugar", "Mint Salt"],
+      "rating": { "value": 4.6, "count": 47 },
+      "photos": [
+        { "src": "/products/hing-peda/bottle-front.webp", "alt": "Parv Hing Peda bottle, front label" }
+      ],
+      "variants": [
+        { "id": "hing-150", "label": "150 g", "price": 10000, "mrp": 10000, "available": true }
+      ]
+    },
+    {
+      "id": "rasili-supari",
+      "name": "Rasili Supari",
+      "slug": "rasili-supari",
+      "category": "supari",
+      "color": "#F2DDD0",
+      "description": "A refreshing, juicy supari with a sweet and tangy taste. Meetha swad, fresh ehsaas — a classic after-meal refresher.",
+      "ingredients": ["Betel Nut", "Sugar Coating", "Cardamom", "Natural Flavour"],
+      "rating": { "value": 4.2, "count": 35 },
+      "photos": [
+        { "src": "/products/rasili-supari/bottle-front.webp", "alt": "Parv Rasili Supari bottle, front label" }
+      ],
+      "variants": [
+        { "id": "rasili-100", "label": "100 g", "price": 10000, "mrp": 10000, "available": true }
+      ]
+    },
+    {
+      "id": "khajur-supari",
+      "name": "Khajur Supari",
+      "slug": "khajur-supari",
+      "category": "supari",
+      "color": "#F8EDE4",
+      "description": "Date-flavoured supari with a naturally sweet and refreshing taste. A unique twist on the classic after-meal bite.",
+      "ingredients": ["Betel Nut", "Date Extract", "Sugar", "Cardamom", "Natural Flavour"],
+      "rating": { "value": 4.3, "count": 29 },
+      "photos": [
+        { "src": "/products/khajur-supari/bottle-front.webp", "alt": "Parv Khajur Supari bottle, front label" }
+      ],
+      "variants": [
+        { "id": "khajur-100", "label": "100 g", "price": 10000, "mrp": 10000, "available": true }
       ]
     },
     {
       "id": "tasting",
       "name": "The Tasting Trio",
+      "slug": "the-tasting-trio",
       "category": "combos",
       "color": "#FCE9E5",
-      "description": "A curated set of three signature blends — perfect for exploring the range or gifting someone special.",
+      "description": "A curated set of three signature mukhwas blends — Shahi Gulab, Mumbaiya, and Dilkhus. Perfect for exploring the range or gifting someone special.",
       "rating": { "value": 4.9, "count": 76 },
+      "photos": [
+        { "src": "/products/shahi-gulab-mukhwas/bottle-front.webp", "alt": "The Tasting Trio — three signature mukhwas blends" }
+      ],
       "variants": [
-        { "id": "trio-3", "label": "Pack of 3", "price": 44900, "mrp": 51900, "available": true }
+        { "id": "trio-3", "label": "Pack of 3", "price": 22000, "mrp": 24000, "available": true }
       ]
     },
     {
       "id": "sharing",
       "name": "The Sharing Box",
+      "slug": "the-sharing-box",
       "category": "combos",
       "color": "#E9EDDF",
-      "description": "Four bestselling blends in a premium box. Great for dinner parties, festive occasions, and thoughtful gifts.",
+      "description": "Six bestselling blends in a premium box — all six mukhwas varieties. Great for dinner parties, festive occasions, and thoughtful gifts.",
       "rating": { "value": 4.8, "count": 34 },
+      "photos": [
+        { "src": "/products/mumbaiya-mukhwas/bottle-front.webp", "alt": "The Sharing Box — six mukhwas blends" }
+      ],
       "variants": [
-        { "id": "sharing-4", "label": "Pack of 4", "price": 59900, "mrp": 68900, "available": true }
+        { "id": "sharing-6", "label": "Pack of 6", "price": 42000, "mrp": 48000, "available": true }
       ]
     }
   ],
@@ -161,7 +306,7 @@
     { "quote": "The Shahi Gulab is unlike anything I've tasted. It's become a post-dinner ritual at our house.", "author": "Priya M." },
     { "quote": "Gifted The Tasting Trio to my parents and they absolutely loved it. Beautiful packaging too.", "author": "Arjun K." },
     { "quote": "The Mumbaiya mix reminds me of the best paan shops in Mumbai. Perfectly balanced.", "author": "Sneha D." },
-    { "quote": "We keep the Roasted Fennel on the dining table now. Even my kids love it after meals.", "author": "Rahul S." }
+    { "quote": "We keep the Gujarati Mukhwas on the dining table now. Even my kids love it after meals.", "author": "Rahul S." }
   ],
   "social": {
     "href": "https://instagram.com/parvmukhwas",
