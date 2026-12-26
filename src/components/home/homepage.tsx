@@ -37,7 +37,7 @@ const shopCategories = [
   { id: "sweet", name: "Sweet Mukhwas", image: "/products/shahi-gulab-mukhwas/bottle-front.webp", color: "#FCE9E5", href: "/collections/mukhwas/" },
   { id: "salted", name: "Salted Mukhwas", image: "/products/jodhpuri-mukhwas/bottle-front.webp", color: "#F2E2CB", href: "/collections/mukhwas/" },
   { id: "paan", name: "Paan & Supari", image: "/products/rasili-supari/bottle-front.webp", color: "#F2DDD0", href: "/collections/supari/" },
-  { id: "combos", name: "Combos & Gifts", image: "/products/mumbaiya-mukhwas/bottle-front.webp", color: "#E9EDDF", href: "/collections/combos/" },
+  { id: "combos", name: "Combos & Gifts", image: "/products/gifting-combo.webp", color: "#E9EDDF", href: "/collections/combos/" },
 ];
 
 const newArrivalIds = ["rasili-supari", "dilkhus-mukhwas", "podina-vati", "nimbu-vati"];
