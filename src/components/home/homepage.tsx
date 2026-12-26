@@ -182,7 +182,7 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
 
     {/* 11. Newsletter */}
     <section className="newsletter"><div className="wrap newsletter-inner">
-      <div><h2>Good things in your inbox</h2><p>News about new blends, gift sets and offers.</p></div><Newsletter />
+      <div><h2>A Symbol of Quality</h2><p>News about new blends, gift sets and offers.</p></div><Newsletter />
     </div></section>
   </>;
 }
