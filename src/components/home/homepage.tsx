@@ -182,7 +182,8 @@ export function Homepage({ content, preview }: { content: StoreContent; preview:
 
     {/* 11. Newsletter */}
     <section className="newsletter"><div className="wrap newsletter-inner">
-      <div><h2>A Symbol of Quality</h2><p>News about new blends, gift sets and offers.</p></div><Newsletter />
+      <div className="newsletter-icon" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg></div>
+      <div><h2>Stay Connected with Mr Parv</h2><p>Get the latest updates, new launches and special offers.</p></div><Newsletter />
     </div></section>
   </>;
 }
